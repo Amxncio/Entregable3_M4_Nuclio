@@ -331,8 +331,8 @@
         "simple": false,
         "maxResults": 5,
         "filters": {
-          "q": "in:inbox -from:me newer_than:3d",
-          "readStatus": "unread",
+          "q": "in:inbox newer_than:3d",
+          "readStatus": "both",
           "includeSpamTrash": false,
           "includeDrafts": false
         },
@@ -819,7 +819,7 @@
       ],
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "// Extrae remitente y texto limpio (sin el historial citado) de la respuesta recibida en Gmail\nconst m = $json;\nconst from = (m.from && m.from.value && m.from.value[0]) || {};\nlet texto = String(m.text || '').replace(/\\r/g, '');\nconst cortes = [/\\n>.*/s, /\\nEl .{5,120}escribi[oó]:.*/s, /\\nOn .{5,120}wrote:.*/s, /\\n-{2,}\\s*Mensaje original.*/si, /\\nDe: .*/s];\nfor (const re of cortes) texto = texto.replace(re, '');\nreturn { json: {\n  remitente_email: String(from.address || '').toLowerCase().trim(),\n  remitente_nombre: from.name || '',\n  asunto: m.subject || '',\n  texto: texto.trim().slice(0, 3000),\n  message_id: m.id,\n  thread_id: m.threadId,\n} };\n"
+        "jsCode": "// Extrae remitente y texto limpio (sin el historial citado) de la respuesta recibida en Gmail.\n// Si el email lo envía la propia cuenta (etiqueta SENT), solo cuenta como respuesta si es un \"Re:\"\n// y el lead se identifica por el destinatario (p. ej. un alias +lead). Así los emails que manda\n// el propio workflow nunca se confunden con respuestas.\nconst m = $json;\nconst addr = (v) => String((v && v.value && v.value[0] && v.value[0].address) || '').toLowerCase().trim();\nconst from = (m.from && m.from.value && m.from.value[0]) || {};\nconst propio = Array.isArray(m.labelIds) && m.labelIds.includes('SENT');\nconst esRe = /^\\s*(re|rv|fwd?)\\s*:/i.test(String(m.subject || ''));\nlet remitente = addr(m.from);\nif (propio) remitente = esRe ? addr(m.to) : 'ignorar@rutalogic.invalid';\nlet texto = String(m.text || '').replace(/\\r/g, '');\nconst cortes = [/\\n>.*/s, /\\nEl .{5,160}escribi[oó]:.*/s, /\\nOn .{5,160}wrote:.*/s, /\\n-{2,}\\s*Mensaje original.*/si, /\\nDe: .*/s];\nfor (const re of cortes) texto = texto.replace(re, '');\nreturn { json: {\n  remitente_email: remitente,\n  remitente_nombre: from.name || '',\n  enviado_desde_cuenta_propia: propio,\n  asunto: m.subject || '',\n  texto: texto.trim().slice(0, 3000),\n  message_id: m.id,\n  thread_id: m.threadId,\n} };\n"
       }
     },
     {
