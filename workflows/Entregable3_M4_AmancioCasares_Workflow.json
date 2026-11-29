@@ -1,0 +1,3904 @@
+{
+  "name": "RutaLogic · Lead Engine · Entregable3_M4_AmancioCasares",
+  "nodes": [
+    {
+      "id": "1176abc6-852a-46a4-9e07-9761bbbc025d",
+      "name": "Formulario · Solicitud de demo RutaLogic",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        400
+      ],
+      "parameters": {
+        "formTitle": "Solicita tu demo de RutaLogic",
+        "formDescription": "Planifica las rutas de toda tu flota en minutos y recorta kilómetros en vacío. Cuéntanos un poco sobre tu operación y te enviamos una propuesta personalizada.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nombre",
+              "fieldName": "nombre",
+              "placeholder": "Laura",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Apellidos",
+              "fieldName": "apellidos",
+              "placeholder": "Méndez García",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email corporativo",
+              "fieldName": "email",
+              "fieldType": "email",
+              "placeholder": "laura@tuempresa.es",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Teléfono",
+              "fieldName": "telefono",
+              "placeholder": "+34 600 000 000"
+            },
+            {
+              "fieldLabel": "Empresa",
+              "fieldName": "empresa",
+              "placeholder": "Distribuciones del Norte S.L.",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Web de la empresa",
+              "fieldName": "web",
+              "placeholder": "www.tuempresa.es",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Cargo",
+              "fieldName": "cargo",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Dirección general"
+                  },
+                  {
+                    "option": "Operaciones / Logística"
+                  },
+                  {
+                    "option": "Jefe de tráfico"
+                  },
+                  {
+                    "option": "Compras"
+                  },
+                  {
+                    "option": "Otro"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Nº de vehículos de la flota",
+              "fieldName": "flota",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "1-9"
+                  },
+                  {
+                    "option": "10-49"
+                  },
+                  {
+                    "option": "50-199"
+                  },
+                  {
+                    "option": "200+"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Sector",
+              "fieldName": "sector",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Alimentación"
+                  },
+                  {
+                    "option": "Bebidas"
+                  },
+                  {
+                    "option": "Farmacia"
+                  },
+                  {
+                    "option": "Paquetería"
+                  },
+                  {
+                    "option": "Otro"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "¿Con qué planificáis hoy las rutas?",
+              "fieldName": "herramienta",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Excel / papel"
+                  },
+                  {
+                    "option": "Software propio"
+                  },
+                  {
+                    "option": "Otro SaaS"
+                  },
+                  {
+                    "option": "Ninguna"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "¿Cuándo querríais implantarlo?",
+              "fieldName": "plazo",
+              "fieldType": "dropdown",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Menos de 1 mes"
+                  },
+                  {
+                    "option": "1-3 meses"
+                  },
+                  {
+                    "option": "3-6 meses"
+                  },
+                  {
+                    "option": "Solo explorando"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "Presupuesto mensual orientativo",
+              "fieldName": "presupuesto",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Menos de 500 €/mes"
+                  },
+                  {
+                    "option": "500-2.000 €/mes"
+                  },
+                  {
+                    "option": "Más de 2.000 €/mes"
+                  },
+                  {
+                    "option": "No indicado"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldLabel": "¿Cuál es vuestro mayor problema hoy con las rutas?",
+              "fieldName": "problema",
+              "fieldType": "textarea",
+              "placeholder": "Ej.: tardamos 3 horas cada mañana en cuadrar las rutas en Excel y los camiones vuelven medio vacíos",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Privacidad",
+              "fieldName": "rgpd",
+              "fieldType": "checkbox",
+              "requiredField": true,
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Acepto la política de privacidad y recibir comunicaciones comerciales de RutaLogic"
+                  }
+                ]
+              }
+            },
+            {
+              "fieldName": "website_url",
+              "fieldType": "hiddenField"
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "appendAttribution": false,
+          "buttonLabel": "Quiero mi demo",
+          "path": "rutalogic-demo",
+          "ignoreBots": true,
+          "respondWithOptions": {
+            "values": {
+              "respondWith": "text",
+              "formSubmittedText": "¡Gracias! Hemos recibido tu solicitud. En unos minutos te llegará un email con los siguientes pasos."
+            }
+          },
+          "customCss": ":root {\n  --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;\n  --color-background: #F4F1EA;\n  --color-card-bg: #FFFFFF;\n  --color-header: #0E2A47;\n  --color-label: #1B2433;\n  --color-input-border: #CBD5E1;\n  --color-focus-border: #FF6A3D;\n  --color-submit-btn-bg: #FF6A3D;\n  --color-submit-btn-text: #FFFFFF;\n  --border-radius-card: 16px;\n  --border-radius-input: 8px;\n}\n.card { box-shadow: 0 12px 32px rgba(14, 42, 71, 0.10); border-top: 6px solid #FF6A3D; }\nh1 { letter-spacing: -0.5px; }\nbutton[type=\"submit\"]:hover { filter: brightness(0.95); }\n"
+        }
+      },
+      "webhookId": "0e96e9a5-e7a7-4eb7-b7f1-b262d8379572"
+    },
+    {
+      "id": "c9f4ff63-dd19-4ad5-919f-3592d3e2fbad",
+      "name": "CONFIG · Parámetros globales",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        320,
+        1700
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": true,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfg-demo",
+              "name": "DEMO_MODE",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "cfg-hot",
+              "name": "UMBRAL_HOT",
+              "value": 75,
+              "type": "number"
+            },
+            {
+              "id": "cfg-warm",
+              "name": "UMBRAL_WARM",
+              "value": 45,
+              "type": "number"
+            },
+            {
+              "id": "cfg-chat",
+              "name": "TELEGRAM_CHAT_ID",
+              "value": "677368085",
+              "type": "string"
+            },
+            {
+              "id": "cfg-firma",
+              "name": "FIRMA_NOMBRE",
+              "value": "Amancio Casares",
+              "type": "string"
+            },
+            {
+              "id": "cfg-cargo",
+              "name": "FIRMA_CARGO",
+              "value": "Equipo comercial · RutaLogic",
+              "type": "string"
+            },
+            {
+              "id": "cfg-remit",
+              "name": "REMITENTE",
+              "value": "Amancio de RutaLogic",
+              "type": "string"
+            },
+            {
+              "id": "cfg-base",
+              "name": "BASE_URL_ENLACES",
+              "value": "https://n8n.amanciocasares.tech/webhook/rutalogic-enlaces",
+              "type": "string"
+            },
+            {
+              "id": "cfg-force",
+              "name": "FORCE_ERROR",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "cfg-evento",
+              "name": "evento",
+              "value": "={{ $json.callback_query ? 'telegram' : (($json.threadId && $json.from) ? 'respuesta' : (($json.query && $json.headers) ? 'enlace' : 'formulario')) }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "bf998d90-6286-4ff4-84ad-f80716ed83d9",
+      "name": "Gmail Trigger · Respuestas de leads",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        1900
+      ],
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "event": "messageReceived",
+        "simple": false,
+        "maxResults": 5,
+        "filters": {
+          "q": "in:inbox -from:me newer_than:3d",
+          "readStatus": "unread",
+          "includeSpamTrash": false,
+          "includeDrafts": false
+        },
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wOMJqxoZWLUQZgNR",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "id": "2f0a9c37-a60f-4229-993e-9d3f3b7fd479",
+      "name": "Telegram Trigger · Botones del comercial",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        2500
+      ],
+      "parameters": {
+        "updates": [
+          "callback_query"
+        ],
+        "additionalFields": {
+          "chatIds": "677368085"
+        }
+      },
+      "webhookId": "310e9326-7469-4a81-9a86-d4b503bf3644",
+      "credentials": {
+        "telegramApi": {
+          "id": "AuwFnzuRTMX3jpdw",
+          "name": "Gangsta"
+        }
+      }
+    },
+    {
+      "id": "ca9ddacd-a2e9-41d6-84f8-c03f7f3f159b",
+      "name": "Webhook · Enlaces del email (demo / baja)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        3050
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "rutalogic-enlaces",
+        "responseMode": "responseNode",
+        "options": {
+          "ignoreBots": true
+        }
+      },
+      "webhookId": "4c086c3b-dc14-4619-ae7f-4b1571fcb91e"
+    },
+    {
+      "id": "3e8d9bed-1872-49dd-9d16-9209b570c435",
+      "name": "Router · ¿Qué evento ha llegado?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        560,
+        1700
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "outputKey": "Nuevo lead (formulario)",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.evento }}",
+                    "rightValue": "formulario",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Respuesta por email",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.evento }}",
+                    "rightValue": "respuesta",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Botón de Telegram",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.evento }}",
+                    "rightValue": "telegram",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "outputKey": "Clic en enlace del email",
+              "renameOutput": true,
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.evento }}",
+                    "rightValue": "enlace",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2781058c-ecf7-40ee-965e-271beac99f5e",
+      "name": "Normalizar, validar y firmar lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// 1) Normaliza los datos del formulario  2) Valida (email, honeypot, RGPD, dominios desechables)\n// 3) Calcula Lead ID = SHA-256(email)  4) Idempotencia: bloquea reenvíos del mismo email en < 10 min\nfunction sha256(ascii) {\n  function rr(v, a) { return (v >>> a) | (v << (32 - a)); }\n  const mp = Math.pow, maxWord = mp(2, 32); let result = ''; const words = []; const bitLen = ascii.length * 8;\n  const hash = [], k = []; let primeCounter = 0; const isComposite = {};\n  for (let c = 2; primeCounter < 64; c++) { if (!isComposite[c]) { for (let i = 0; i < 313; i += c) isComposite[i] = c;\n    hash[primeCounter] = (mp(c, .5) * maxWord) | 0; k[primeCounter++] = (mp(c, 1 / 3) * maxWord) | 0; } }\n  ascii += '\\x80'; while (ascii.length % 64 - 56) ascii += '\\x00';\n  for (let i = 0; i < ascii.length; i++) { const j = ascii.charCodeAt(i); if (j >> 8) return ''; words[i >> 2] |= j << ((3 - i) % 4) * 8; }\n  words[words.length] = ((bitLen / maxWord) | 0); words[words.length] = (bitLen);\n  let h = hash.slice(0, 8);\n  for (let j = 0; j < words.length;) { const w = words.slice(j, j += 16); const oldHash = h; h = h.slice(0, 8);\n    for (let i = 0; i < 64; i++) { const w15 = w[i - 15], w2 = w[i - 2]; const a = h[0], e = h[4];\n      const temp1 = h[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & h[5]) ^ ((~e) & h[6])) + k[i]\n        + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);\n      const temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));\n      h = [(temp1 + temp2) | 0].concat(h); h[4] = (h[4] + temp1) | 0; }\n    for (let i = 0; i < 8; i++) h[i] = (h[i] + oldHash[i]) | 0; }\n  for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (h[i] >> (j * 8)) & 255; result += ((b < 16) ? 0 : '') + b.toString(16); }\n  return result;\n}\nconst cfg = $('CONFIG · Parámetros globales').item.json;\nconst f = $json;\nconst clean = (v) => String(v ?? '').replace(/\\s+/g, ' ').trim();\nconst title = (v) => clean(v).toLowerCase().replace(/(^|[\\s-])(\\p{L})/gu, (m, s, l) => s + l.toUpperCase());\nconst pick = (v) => Array.isArray(v) ? clean(v[0]) : clean(v);\n\nconst email = clean(f.email).toLowerCase();\nconst dominio = email.split('@')[1] || '';\nconst FREE = ['gmail.com','googlemail.com','hotmail.com','hotmail.es','outlook.com','outlook.es','live.com','yahoo.com','yahoo.es','icloud.com','me.com','protonmail.com','proton.me','gmx.com','aol.com'];\nconst DISPOSABLE = ['mailinator.com','yopmail.com','10minutemail.com','guerrillamail.com','tempmail.com','temp-mail.org','trashmail.com','sharklasers.com','getnada.com','dispostable.com'];\nlet web = clean(f.web).toLowerCase();\nif (web && !/^https?:\\/\\//.test(web)) web = 'https://' + web;\nconst webDominio = web.replace(/^https?:\\/\\//, '').replace(/^www\\./, '').split('/')[0];\n\nconst motivos = [];\nif (!/^[^\\s@]+@[^\\s@]+\\.[a-z]{2,}$/i.test(email)) motivos.push('Email con formato inválido');\nif (DISPOSABLE.includes(dominio)) motivos.push('Email desechable');\nif (clean(f.website_url)) motivos.push('Honeypot relleno (bot)');\nconst rgpd = Array.isArray(f.rgpd) ? f.rgpd.length > 0 : Boolean(f.rgpd);\nif (!rgpd) motivos.push('Sin consentimiento RGPD');\n\nconst leadId = sha256(email);\n// Idempotencia: el mismo email en menos de 10 minutos no se procesa dos veces (doble clic / reenvío)\nconst store = $getWorkflowStaticData('global');\nstore.recent = store.recent || {};\nconst now = Date.now();\nfor (const key of Object.keys(store.recent)) if (now - store.recent[key] > 10 * 60 * 1000) delete store.recent[key];\nconst dobleEnvio = Boolean(store.recent[leadId]) && $execution.mode !== 'manual';\nif (dobleEnvio) motivos.push('Reenvío del mismo email en menos de 10 minutos (idempotencia)');\nif (!motivos.length) store.recent[leadId] = now;\n\nconst token = Array.from({ length: 24 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');\nconst base = cfg.BASE_URL_ENLACES;\nconst nombre = title(f.nombre);\nconst apellidos = title(f.apellidos);\nreturn { json: {\n  valido: motivos.length === 0,\n  motivo_rechazo: motivos.join(' · '),\n  lead_id: leadId,\n  token,\n  nombre, apellidos,\n  nombre_completo: (nombre + ' ' + apellidos).trim(),\n  email, dominio,\n  tipo_email: FREE.includes(dominio) ? 'Gratuito' : 'Corporativo',\n  dominio_coincide_web: Boolean(webDominio) && webDominio === dominio,\n  telefono: clean(f.telefono).replace(/[^\\d+]/g, ''),\n  empresa: clean(f.empresa),\n  web,\n  cargo: pick(f.cargo), flota: pick(f.flota), sector: pick(f.sector),\n  herramienta: pick(f.herramienta), plazo: pick(f.plazo),\n  presupuesto: pick(f.presupuesto) || 'No indicado',\n  problema: clean(f.problema).slice(0, 1500),\n  consentimiento: rgpd,\n  fecha_alta: new Date().toISOString(),\n  url_agenda: base + '?a=demo&id=' + leadId + '&t=' + token,\n  url_baja: base + '?a=baja&id=' + leadId + '&t=' + token,\n} };\n"
+      }
+    },
+    {
+      "id": "3008ee67-1276-444e-8c1c-fc94436095a8",
+      "name": "IF · ¿Lead válido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1120,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "a12ded1f-b825-4b7c-883d-bb29e6b6f8d4",
+      "name": "IF · ¿Simulacro de caída activado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1380,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('CONFIG · Parámetros globales').item.json.FORCE_ERROR }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "b639dee8-55cc-4777-b3e6-608131ae819d",
+      "name": "Simulacro · Forzar error (FORCE_ERROR)",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1620,
+        200
+      ],
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "=Simulacro de caída: el servicio de enriquecimiento no responde al procesar a {{ $json.email }}"
+      }
+    },
+    {
+      "id": "bc5a6630-362b-4e19-a947-7e5e924044a9",
+      "name": "DNS · Verificar MX del dominio",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1620,
+        400
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://dns.google/resolve",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.dominio }}"
+            },
+            {
+              "name": "type",
+              "value": "MX"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 5000
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "b5cc90e3-ec68-477d-b312-b6f8d15afcad",
+      "name": "Web · Leer la home de la empresa",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1860,
+        400
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Normalizar, validar y firmar lead').item.json.web }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (compatible; RutaLogicBot/1.0)"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 8000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": true,
+              "maxRedirects": 5
+            }
+          },
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 1000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "815d9c8b-df4e-4650-aca7-12481cc36851",
+      "name": "Extraer señales de la web",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2100,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Consolida el lead con el enriquecimiento: registro MX (DNS) + texto de la web corporativa\nconst lead = $('Normalizar, validar y firmar lead').item.json;\nconst dns = $('DNS · Verificar MX del dominio').item.json || {};\nconst webRes = $json || {};\nconst mxOk = Array.isArray(dns.Answer) && dns.Answer.length > 0;\nconst html = typeof webRes.data === 'string' ? webRes.data : '';\nconst pick = (re) => { const m = html.match(re); return m ? m[1].replace(/\\s+/g, ' ').trim() : ''; };\nconst title = pick(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);\nconst description = pick(/<meta[^>]+name=[\"']description[\"'][^>]+content=[\"']([^\"']*)[\"']/i) || pick(/<meta[^>]+content=[\"']([^\"']*)[\"'][^>]+name=[\"']description[\"']/i);\nconst h1 = pick(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i).replace(/<[^>]+>/g, '');\nconst texto = html\n  .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n  .replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\\s+/g, ' ').trim().slice(0, 2500);\nreturn { json: {\n  ...lead,\n  mx_valido: mxOk,\n  web_accesible: html.length > 200,\n  web_titulo: title.slice(0, 200),\n  web_descripcion: description.slice(0, 300),\n  web_h1: h1.slice(0, 200),\n  web_texto: texto,\n} };\n"
+      }
+    },
+    {
+      "id": "961a731b-7197-4461-89b9-2b9790edbb79",
+      "name": "Scoring determinista (reglas ICP)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Scoring determinista 0-100 según el perfil de cliente ideal (ICP) de RutaLogic\nconst l = $json;\nconst tabla = {\n  flota: { '1-9': 5, '10-49': 20, '50-199': 30, '200+': 25 },\n  cargo: { 'Dirección general': 20, 'Operaciones / Logística': 20, 'Jefe de tráfico': 15, 'Compras': 8, 'Otro': 2 },\n  sector: { 'Alimentación': 10, 'Bebidas': 10, 'Farmacia': 10, 'Paquetería': 10, 'Otro': 3 },\n  herramienta: { 'Excel / papel': 15, 'Ninguna': 12, 'Software propio': 8, 'Otro SaaS': 5 },\n  plazo: { 'Menos de 1 mes': 15, '1-3 meses': 10, '3-6 meses': 5, 'Solo explorando': 0 },\n  presupuesto: { 'Más de 2.000 €/mes': 10, '500-2.000 €/mes': 7, 'Menos de 500 €/mes': 2, 'No indicado': 3 },\n};\nconst desglose = {};\nlet total = 0;\nfor (const campo of Object.keys(tabla)) { const p = tabla[campo][l[campo]] ?? 0; desglose[campo] = p; total += p; }\nconst penal = {};\nif (l.tipo_email === 'Gratuito') penal.email_gratuito = -10;\nif (!l.mx_valido) penal.sin_mx = -15;\nif (!l.web_accesible) penal.web_no_accesible = -3;\nif (l.dominio_coincide_web) penal.bonus_dominio_coincide = 5;\nfor (const v of Object.values(penal)) total += v;\ntotal = Math.max(0, Math.min(100, total));\nconst cfg = $('CONFIG · Parámetros globales').item.json;\nconst seg = total >= cfg.UMBRAL_HOT ? 'Hot' : total >= cfg.UMBRAL_WARM ? 'Warm' : 'Cold';\nconst texto = Object.entries({ ...desglose, ...penal }).map(([k, v]) => k + ': ' + (v > 0 ? '+' : '') + v).join(' | ');\nconst datos = [\n  'LEAD: ' + l.nombre_completo + ' · ' + l.cargo + ' en ' + l.empresa,\n  'Email: tipo ' + l.tipo_email + ' · dominio MX válido: ' + (l.mx_valido ? 'sí' : 'no') + ' · dominio coincide con la web: ' + (l.dominio_coincide_web ? 'sí' : 'no'),\n  'Flota: ' + l.flota + ' vehículos · Sector: ' + l.sector + ' · Herramienta actual: ' + l.herramienta,\n  'Plazo de implantación: ' + l.plazo + ' · Presupuesto: ' + l.presupuesto,\n  'Problema contado por el lead: ' + l.problema,\n  'WEB (' + (l.web || 'sin web') + '): ' + (l.web_accesible ? [l.web_titulo, l.web_descripcion, l.web_h1, l.web_texto.slice(0, 1800)].filter(Boolean).join(' | ') : 'no se pudo leer'),\n  'SCORE POR REGLAS: ' + total + '/100 (' + texto + ') → segmento por reglas: ' + seg,\n].join('\\n');\nreturn { json: { ...l, score_reglas: total, segmento_reglas: seg, desglose_score: texto, prompt_scoring: datos } };\n"
+      }
+    },
+    {
+      "id": "1ca5a60c-b9f8-4dc3-8ef6-cc7c7944abd6",
+      "name": "IA · Analizar y puntuar el lead",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        2620,
+        400
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt_scoring }}",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "Eres SDR senior de RutaLogic, un SaaS español de planificación de rutas y seguimiento de entregas para distribuidoras con flota propia (de 39 a 59 euros por vehículo y mes).\n\nPerfil de cliente ideal (ICP):\n- Empresas en España con 20 a 200 vehículos.\n- Sectores: alimentación, bebidas, farmacia o paquetería regional.\n- Decisor: dirección general, operaciones/logística o jefe de tráfico.\n- Hoy planifican en Excel, papel o con un software antiguo y tienen urgencia por mejorar.\n\nTarea: analiza el lead y estima la probabilidad de que compre en los próximos 90 días (score_ia de 0 a 100).\nReglas:\n- Básate SOLO en los datos recibidos. Si algo no consta o es sospechoso (email gratuito, web que no carga, datos incoherentes), indícalo en alertas.\n- No inventes datos de la empresa. El resumen_empresa debe salir de su web; si no hay web, escribe que no hay información pública.\n- razones: máximo 3 frases cortas y concretas.\n- dolor_principal: una frase, usando las palabras del propio lead.\n- angulo_personalizacion: una frase con el gancho más potente para el primer email.\n- segmento_sugerido: Hot, Warm o Cold.\nResponde en español."
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "d70bcf0e-128a-4c24-b035-4a2c10e3fb01",
+      "name": "OpenAI · gpt-4.1-mini (scoring)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        2520,
+        640
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-4.1-mini"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "temperature": 0.1,
+          "timeout": 45000,
+          "maxRetries": 2
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "fftiuSz7AA8eZX0F",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "id": "f460fe14-100b-46e3-a1d2-0106bcdf6cbc",
+      "name": "OpenRouter · Gemini Flash (fallback scoring)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2660,
+        640
+      ],
+      "parameters": {
+        "model": "google/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.1,
+          "timeout": 45000,
+          "maxRetries": 2
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "OQz4VT0IWIKq68yu",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "id": "81d8263b-3dc3-40a3-ac23-42961b6c771c",
+      "name": "Parser · Esquema del scoring IA",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        2800,
+        640
+      ],
+      "parameters": {
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{\"score_ia\": 78, \"segmento_sugerido\": \"Hot\", \"razones\": [\"Flota de 120 vehículos planificada en Excel\", \"Decisor de operaciones con urgencia\"], \"dolor_principal\": \"Pierden 3 horas diarias cuadrando rutas\", \"angulo_personalizacion\": \"Recuperar las mañanas del equipo de tráfico\", \"resumen_empresa\": \"Distribuidora de alimentación con reparto propio en el norte de España.\", \"alertas\": [\"No indica presupuesto\"]}"
+      }
+    },
+    {
+      "id": "e27d8a9b-2744-4f85-83d3-a4dd36d74bc4",
+      "name": "Fusionar score final (60% reglas + 40% IA)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2960,
+        400
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Fusiona el score: 60% reglas + 40% IA. Guardarraíl: la IA solo puede mover el segmento UN nivel.\n// Si la IA ha fallado (rama de error), se usa solo el score por reglas (fallback).\nconst l = $('Scoring determinista (reglas ICP)').item.json;\nconst cfg = $('CONFIG · Parámetros globales').item.json;\nconst ia = $json.output && typeof $json.output === 'object' ? $json.output : null;\nconst orden = ['Cold', 'Warm', 'Hot'];\nlet scoreIa = null, final = l.score_reglas, modo = 'Solo reglas (fallback)';\nif (ia && Number.isFinite(Number(ia.score_ia))) {\n  scoreIa = Math.max(0, Math.min(100, Math.round(Number(ia.score_ia))));\n  final = Math.round(0.6 * l.score_reglas + 0.4 * scoreIa);\n  modo = 'IA + reglas';\n}\nlet seg = final >= cfg.UMBRAL_HOT ? 'Hot' : final >= cfg.UMBRAL_WARM ? 'Warm' : 'Cold';\nconst diff = orden.indexOf(seg) - orden.indexOf(l.segmento_reglas);\nif (Math.abs(diff) > 1) seg = orden[orden.indexOf(l.segmento_reglas) + Math.sign(diff)];\nconst razones = ia && Array.isArray(ia.razones) ? ia.razones.slice(0, 3) : ['Score calculado solo con reglas: ' + l.desglose_score];\nreturn { json: {\n  ...l,\n  score_ia: scoreIa,\n  score_final: final,\n  segmento: seg,\n  modo_scoring: modo,\n  razones_ia: razones.join(' · '),\n  dolor_principal: (ia && ia.dolor_principal) || l.problema.slice(0, 200),\n  angulo: (ia && ia.angulo_personalizacion) || 'Planificar rutas en minutos en lugar de horas y reducir kilómetros en vacío',\n  resumen_empresa: (ia && ia.resumen_empresa) || (l.web_descripcion || l.web_titulo || 'No disponible'),\n  alertas_ia: ia && Array.isArray(ia.alertas) ? ia.alertas.join(' · ') : '',\n} };\n"
+      }
+    },
+    {
+      "id": "ada7757d-dbd8-4b91-92c7-c7d63571654d",
+      "name": "Fin · Lead descartado (spam, email inválido, sin RGPD o duplicado)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1380,
+        620
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "e7687b68-c008-44d3-bd52-0caefbb59138",
+      "name": "Extraer remitente y texto de la respuesta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        1900
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Extrae remitente y texto limpio (sin el historial citado) de la respuesta recibida en Gmail\nconst m = $json;\nconst from = (m.from && m.from.value && m.from.value[0]) || {};\nlet texto = String(m.text || '').replace(/\\r/g, '');\nconst cortes = [/\\n>.*/s, /\\nEl .{5,120}escribi[oó]:.*/s, /\\nOn .{5,120}wrote:.*/s, /\\n-{2,}\\s*Mensaje original.*/si, /\\nDe: .*/s];\nfor (const re of cortes) texto = texto.replace(re, '');\nreturn { json: {\n  remitente_email: String(from.address || '').toLowerCase().trim(),\n  remitente_nombre: from.name || '',\n  asunto: m.subject || '',\n  texto: texto.trim().slice(0, 3000),\n  message_id: m.id,\n  thread_id: m.threadId,\n} };\n"
+      }
+    },
+    {
+      "id": "8e3ec20f-5886-4d90-97a7-970e09469ea0",
+      "name": "Notion · ¿El remitente es un lead?",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        1120,
+        1900
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "42766b34-2402-812d-b27a-000b5be8edb6",
+          "cachedResultName": "Leads"
+        },
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "key": "Email|email",
+              "condition": "equals",
+              "richTextValue": "={{ $json.remitente_email }}"
+            }
+          ]
+        },
+        "simple": true,
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "06a8e772-e1c0-45ee-adca-6591341f0cf3",
+      "name": "IF · ¿Es un lead del CRM?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1360,
+        1900
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "70bc981d-e4cd-498c-959e-b3021b940961",
+      "name": "IA · Clasificar intención de la respuesta",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        1620,
+        1880
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "=Lead: {{ $json.name }} ({{ $('Extraer remitente y texto de la respuesta').item.json.remitente_email }})\nAsunto: {{ $('Extraer remitente y texto de la respuesta').item.json.asunto }}\nRespuesta del lead:\n{{ $('Extraer remitente y texto de la respuesta').item.json.texto }}",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "Eres el asistente comercial de RutaLogic. Clasifica la respuesta que un lead ha enviado a nuestra secuencia de emails.\n\nIntenciones posibles (usa exactamente una de estas claves en el campo intencion):\n- interesado_reunion: quiere una llamada, demo o propone fecha.\n- pide_info: pide precios, funcionalidades, documentación u otra información.\n- objecion_precio: le parece caro o pide descuento.\n- no_ahora: no es buen momento, pide retomarlo más adelante.\n- baja: no quiere recibir más emails.\n- fuera_oficina: respuesta automática de ausencia o vacaciones.\n- otro: cualquier otra cosa.\n\nDevuelve también:\n- confianza: número entre 0 y 1.\n- resumen: una frase en español con lo que pide el lead.\n- borrador_respuesta: SOLO si la intención es interesado_reunion, pide_info u objecion_precio, un borrador de respuesta en español de 50 a 110 palabras, tuteando, sin firma, que el comercial revisará antes de enviar. Datos permitidos: reduce de media un 15% los kilómetros; implantación en 2 semanas; precio desde 39 euros por vehículo y mes. En cualquier otro caso, deja borrador_respuesta vacío."
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "9c63b324-3b3f-4345-9d91-da0cc358e28e",
+      "name": "OpenAI · gpt-4.1-mini (intención)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        1520,
+        2120
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-4.1-mini"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "temperature": 0,
+          "timeout": 45000,
+          "maxRetries": 2
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "fftiuSz7AA8eZX0F",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "id": "6969322d-411c-4284-831b-35d5815676a5",
+      "name": "OpenRouter · Gemini Flash (fallback intención)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1660,
+        2120
+      ],
+      "parameters": {
+        "model": "google/gemini-2.5-flash",
+        "options": {
+          "temperature": 0,
+          "timeout": 45000,
+          "maxRetries": 2
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "OQz4VT0IWIKq68yu",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "id": "fd2d8cbc-a53e-444f-b551-98610951fc5e",
+      "name": "Parser · Intención + borrador",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1800,
+        2120
+      ],
+      "parameters": {
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{\"intencion\": \"interesado_reunion\", \"confianza\": 0.92, \"resumen\": \"Quiere hablar el jueves por la mañana\", \"borrador_respuesta\": \"Hola Laura, perfecto...\"}"
+      }
+    },
+    {
+      "id": "7ed1fb2c-e684-4231-a39d-140fdcc28498",
+      "name": "Decidir acción según la intención",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        1880
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Traduce la intención detectada por la IA en una acción comercial y un nuevo estado de la secuencia\nconst r = $('Extraer remitente y texto de la respuesta').item.json;\nconst lead = $('Notion · ¿El remitente es un lead?').item.json;\nconst ia = $json.output && typeof $json.output === 'object' ? $json.output : { intencion: 'otro', confianza: 0, resumen: 'La IA no pudo clasificar la respuesta', borrador_respuesta: '' };\nconst mapa = {\n  interesado_reunion: { estado: 'Respondido', etiqueta: 'Interesado en reunión', emoji: '🟢', borrador: true },\n  pide_info: { estado: 'Respondido', etiqueta: 'Pide info', emoji: '🔵', borrador: true },\n  objecion_precio: { estado: 'Respondido', etiqueta: 'Objeción precio', emoji: '🟠', borrador: true },\n  no_ahora: { estado: 'Pausada', etiqueta: 'No ahora', emoji: '🟡', borrador: false },\n  baja: { estado: 'Baja', etiqueta: 'Baja', emoji: '🔴', borrador: false },\n  fuera_oficina: { estado: 'Activa', etiqueta: 'Fuera de oficina', emoji: '⚪', borrador: false },\n  otro: { estado: 'Respondido', etiqueta: 'Otro', emoji: '⚪', borrador: false },\n};\nconst a = mapa[ia.intencion] || mapa.otro;\nconst conf = Number(ia.confianza) || 0;\nconst revisar = conf < 0.7;\nconst nombre = lead.name || lead.property_nombre || r.remitente_nombre;\nconst esc = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst tg = a.emoji + ' <b>Respuesta de ' + esc(nombre) + '</b>\\n'\n  + '<b>Intención:</b> ' + a.etiqueta + ' (' + Math.round(conf * 100) + '% confianza)\\n'\n  + '<b>Resumen:</b> ' + esc(ia.resumen) + '\\n'\n  + '<b>Secuencia:</b> ' + (a.estado === 'Activa' ? 'sigue activa' : 'detenida → ' + a.estado)\n  + (revisar ? '\\n⚠️ Confianza baja: revisa la respuesta a mano.' : '')\n  + (a.borrador && ia.borrador_respuesta ? '\\n✍️ Tienes un borrador de respuesta en Gmail.' : '')\n  + '\\n<a href=\"' + lead.url + '\">Abrir ficha en Notion</a>';\nreturn { json: {\n  ...r,\n  page_id: lead.id,\n  page_url: lead.url,\n  lead_nombre: nombre,\n  intencion: ia.intencion,\n  intencion_etiqueta: a.etiqueta,\n  confianza: conf,\n  resumen: ia.resumen,\n  estado_nuevo: a.estado,\n  crear_borrador: a.borrador && Boolean(String(ia.borrador_respuesta || '').trim()),\n  borrador: String(ia.borrador_respuesta || ''),\n  telegram_html: tg,\n} };\n"
+      }
+    },
+    {
+      "id": "175c497d-6bf2-4069-b5b7-bf01a4cd9997",
+      "name": "Notion · Actualizar estado tras la respuesta",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        2220,
+        1880
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.page_id }}"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Estado secuencia|select",
+              "selectValue": "={{ $json.estado_nuevo }}"
+            },
+            {
+              "key": "Intención respuesta|select",
+              "selectValue": "={{ $json.intencion_etiqueta }}"
+            },
+            {
+              "key": "Último contacto|date",
+              "includeTime": true,
+              "date": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "8afe14d0-b404-4945-a868-bb1947825690",
+      "name": "Notion · Historial · Respuesta recibida",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        2460,
+        1880
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "dataSourceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "42766b34-2402-8196-970a-000bead6b501",
+          "cachedResultName": "Interacciones"
+        },
+        "title": "={{ \"💬 Respuesta · \" + $('Decidir acción según la intención').item.json.intencion_etiqueta }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Lead|relation",
+              "relationValue": [
+                "={{ $('Decidir acción según la intención').item.json.page_id }}"
+              ]
+            },
+            {
+              "key": "Tipo|select",
+              "selectValue": "Respuesta recibida"
+            },
+            {
+              "key": "Canal|select",
+              "selectValue": "Email"
+            },
+            {
+              "key": "Asunto|rich_text",
+              "textContent": "={{ $('Decidir acción según la intención').item.json.asunto }}"
+            },
+            {
+              "key": "Contenido|rich_text",
+              "textContent": "={{ ($('Decidir acción según la intención').item.json.resumen + \" — \" + $('Decidir acción según la intención').item.json.texto).slice(0, 1900) }}"
+            },
+            {
+              "key": "Fecha|date",
+              "includeTime": true,
+              "date": "={{ $now.toISO() }}"
+            },
+            {
+              "key": "Execution ID|rich_text",
+              "textContent": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "icon": "💬"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "ef80b899-2d39-43f6-b6db-125a09264e2b",
+      "name": "Telegram · Avisar al comercial de la respuesta",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2700,
+        1880
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG · Parámetros globales').item.json.TELEGRAM_CHAT_ID }}",
+        "text": "={{ $('Decidir acción según la intención').item.json.telegram_html }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "webhookId": "2a3d53ab-49db-4e05-a4de-b74becef7181",
+      "credentials": {
+        "telegramApi": {
+          "id": "AuwFnzuRTMX3jpdw",
+          "name": "Gangsta"
+        }
+      }
+    },
+    {
+      "id": "163194d0-3c83-4e1d-aca3-5ea277681111",
+      "name": "Gmail · Marcar respuesta como procesada",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2940,
+        1880
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "markAsRead",
+        "messageId": "={{ $('Decidir acción según la intención').item.json.message_id }}"
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "webhookId": "901cd3d6-39a1-467b-9c5c-f131f721446c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wOMJqxoZWLUQZgNR",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "id": "0e93d5f6-39d0-434c-8b86-a95fbeb1ad09",
+      "name": "IF · ¿Preparar borrador de respuesta?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3180,
+        1880
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Decidir acción según la intención').item.json.crear_borrador }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "7ab2858a-3862-4431-91d7-02728892a1e6",
+      "name": "Gmail · Crear borrador de respuesta (revisión humana)",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        3420,
+        1800
+      ],
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $('Decidir acción según la intención').item.json.asunto.startsWith(\"Re:\") ? $('Decidir acción según la intención').item.json.asunto : \"Re: \" + $('Decidir acción según la intención').item.json.asunto }}",
+        "emailType": "text",
+        "message": "={{ $('Decidir acción según la intención').item.json.borrador }}",
+        "options": {
+          "threadId": "={{ $('Decidir acción según la intención').item.json.thread_id }}",
+          "sendTo": "={{ $('Decidir acción según la intención').item.json.remitente_email }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput",
+      "webhookId": "bae9e65b-4a66-4c8f-bae9-b5bb33cccb3a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wOMJqxoZWLUQZgNR",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "id": "6d684022-f21a-4179-bbee-a7419b9e4c08",
+      "name": "Fin · Email ajeno a RutaLogic (no se toca)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1600,
+        2100
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "b7912cec-a1c8-46dc-9766-7f9cbb596039",
+      "name": "Interpretar botón pulsado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        2500
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Interpreta el botón pulsado por el comercial en Telegram (callback_data = \"accion:pageId\")\nconst q = $json.callback_query || {};\nconst [accion, pageId] = String(q.data || '').split(':');\nconst quien = [q.from && q.from.first_name, q.from && q.from.last_name].filter(Boolean).join(' ') || 'Comercial';\nconst acciones = {\n  own: { estado: 'Asignada a comercial', texto: '📞 ' + quien + ' se encarga de llamar a este lead', aviso: 'Asignado a ti. ¡A por él!' },\n  agd: { estado: 'Asignada a comercial', texto: '📅 Enlace de agenda enviado al lead por ' + quien, aviso: 'Enviando enlace de agenda…' },\n  drop: { estado: 'Descartado', texto: '🗑 Lead descartado por ' + quien, aviso: 'Lead descartado' },\n};\nconst a = acciones[accion] || acciones.own;\nreturn { json: {\n  accion, page_id: pageId, quien,\n  estado_nuevo: a.estado, texto_confirmacion: a.texto, aviso: a.aviso,\n  query_id: q.id, chat_id: q.message && q.message.chat && q.message.chat.id,\n  enviar_agenda: accion === 'agd',\n} };\n"
+      }
+    },
+    {
+      "id": "89ae2452-06d1-4f8f-a443-765df74cdddd",
+      "name": "Telegram · Confirmar pulsación",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        2500
+      ],
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerQuery",
+        "queryId": "={{ $json.query_id }}",
+        "additionalFields": {
+          "text": "={{ $json.aviso }}"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "webhookId": "36f4ff7c-43d3-406d-a2cd-83fa4960dfe7",
+      "credentials": {
+        "telegramApi": {
+          "id": "AuwFnzuRTMX3jpdw",
+          "name": "Gangsta"
+        }
+      }
+    },
+    {
+      "id": "cede7398-b46a-4312-b5fd-515b85c6b74b",
+      "name": "Notion · Aplicar decisión del comercial",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        1360,
+        2500
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Interpretar botón pulsado').item.json.page_id }}"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Estado secuencia|select",
+              "selectValue": "={{ $('Interpretar botón pulsado').item.json.estado_nuevo }}"
+            },
+            {
+              "key": "Owner|rich_text",
+              "textContent": "={{ $('Interpretar botón pulsado').item.json.quien }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "19273440-aaa5-4130-9ae7-f3526f9f4269",
+      "name": "Notion · Historial · Acción comercial",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        1600,
+        2500
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "dataSourceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "42766b34-2402-8196-970a-000bead6b501",
+          "cachedResultName": "Interacciones"
+        },
+        "title": "={{ $('Interpretar botón pulsado').item.json.texto_confirmacion }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Lead|relation",
+              "relationValue": [
+                "={{ $('Interpretar botón pulsado').item.json.page_id }}"
+              ]
+            },
+            {
+              "key": "Tipo|select",
+              "selectValue": "Acción comercial"
+            },
+            {
+              "key": "Canal|select",
+              "selectValue": "Telegram"
+            },
+            {
+              "key": "Fecha|date",
+              "includeTime": true,
+              "date": "={{ $now.toISO() }}"
+            },
+            {
+              "key": "Execution ID|rich_text",
+              "textContent": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "icon": "🤝"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "795b8288-71a5-43f1-8eb1-699b7d31a417",
+      "name": "Telegram · Confirmar acción en el chat",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1840,
+        2500
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Interpretar botón pulsado').item.json.chat_id }}",
+        "text": "={{ $('Interpretar botón pulsado').item.json.texto_confirmacion }}. Secuencia automática detenida.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "onError": "continueRegularOutput",
+      "webhookId": "39ccc4b9-b118-497f-81c0-7af4fb9e6f76",
+      "credentials": {
+        "telegramApi": {
+          "id": "AuwFnzuRTMX3jpdw",
+          "name": "Gangsta"
+        }
+      }
+    },
+    {
+      "id": "106396de-2b7a-496f-8238-f53188b11d7f",
+      "name": "IF · ¿Enviar agenda ahora?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2080,
+        2500
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $('Interpretar botón pulsado').item.json.enviar_agenda }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "d2bfb2e5-578d-4486-b11b-824d56df6c6f",
+      "name": "Notion · Leer datos del lead",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        2320,
+        2420
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "get",
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Interpretar botón pulsado').item.json.page_id }}"
+        },
+        "simple": true
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "ba9a1b26-c807-41d5-87d8-5a9cc5c907b5",
+      "name": "Gmail · Enviar enlace de agenda",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2560,
+        2420
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.property_email }}",
+        "subject": "={{ $json.property_nombre.split(\" \")[0] }}, ¿cuándo te viene bien la demo?",
+        "emailType": "html",
+        "message": "=<div style=\"font-family:Helvetica,Arial,sans-serif;background:#F4F1EA;padding:24px 0\"><table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:560px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden\"><tr><td style=\"background:#0E2A47;padding:20px 28px;font-size:20px;font-weight:700;color:#fff\">Ruta<span style=\"color:#FF6A3D\">Logic</span></td></tr><tr><td style=\"padding:28px;font-size:15px;line-height:1.6;color:#1B2433\"><p style=\"margin:0 0 16px\">Hola {{ $json.property_nombre.split(\" \")[0] }},</p><p style=\"margin:0 0 16px\">Soy {{ $('Interpretar botón pulsado').item.json.quien }}, del equipo de RutaLogic. He revisado lo que nos contaste sobre {{ $json.property_empresa }} y creo que en 15 minutos te puedo enseñar cómo quedarían vuestras rutas planificadas automáticamente.</p><p style=\"margin:0 0 24px\">Pulsa el botón y te llamo para cerrar día y hora:</p><p style=\"margin:0 0 24px\"><a href=\"{{ $('CONFIG · Parámetros globales').item.json.BASE_URL_ENLACES }}?a=demo&id={{ $json.property_lead_id }}&t={{ $json.property_token_enlaces }}\" style=\"background:#FF6A3D;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:8px;display:inline-block\">Reservar mi demo de 15 minutos →</a></p><p style=\"margin:0\">Un saludo,<br><strong>{{ $('Interpretar botón pulsado').item.json.quien }}</strong><br><span style=\"color:#5B6B7F\">Equipo comercial · RutaLogic</span></p></td></tr><tr><td style=\"padding:16px 28px;background:#F8FAFC;font-size:11px;color:#7A8899\">Recibes este email porque solicitaste información en rutalogic.es. <a href=\"{{ $('CONFIG · Parámetros globales').item.json.BASE_URL_ENLACES }}?a=baja&id={{ $json.property_lead_id }}&t={{ $json.property_token_enlaces }}\" style=\"color:#7A8899\">Darme de baja</a></td></tr></table></div>",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('CONFIG · Parámetros globales').item.json.REMITENTE }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "webhookId": "24ee38c3-532f-40b3-a4e6-ea33c9291f40",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wOMJqxoZWLUQZgNR",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "id": "b1ad51c3-62c2-453c-b8b8-4f0711699116",
+      "name": "Leer parámetros del enlace",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        3050
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Lee los parámetros del enlace pulsado en el email: a=demo|baja, id=Lead ID, t=token\nconst q = $json.query || {};\nreturn { json: {\n  accion: q.a === 'baja' ? 'baja' : 'demo',\n  lead_id: String(q.id || '').replace(/[^a-f0-9]/gi, '').slice(0, 64),\n  token: String(q.t || '').replace(/[^a-f0-9]/gi, '').slice(0, 64),\n} };\n"
+      }
+    },
+    {
+      "id": "8a0869e2-b709-4a6b-84da-033eac02d580",
+      "name": "Notion · Buscar lead por Lead ID",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        1120,
+        3050
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "42766b34-2402-812d-b27a-000b5be8edb6",
+          "cachedResultName": "Leads"
+        },
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "key": "Lead ID|rich_text",
+              "condition": "equals",
+              "richTextValue": "={{ $json.lead_id || \"sin-id\" }}"
+            }
+          ]
+        },
+        "simple": true,
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "350f99c6-387c-4726-9f42-02ece33fd431",
+      "name": "IF · ¿Token válido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1360,
+        3050
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ Boolean($json.id) && String($json.property_token_enlaces || '').length > 10 && $json.property_token_enlaces === $('Leer parámetros del enlace').item.json.token }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "d60c9c91-b616-431e-8075-e2c8702645e2",
+      "name": "Preparar acción del enlace",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1600,
+        3000
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Prepara la acción del enlace (agenda o baja) y la página HTML de confirmación con la marca RutaLogic\nconst p = $('Leer parámetros del enlace').item.json;\nconst lead = $json;\nconst nombre = lead.property_nombre || lead.name || '';\nconst esDemo = p.accion === 'demo';\nconst titulo = esDemo ? '¡Hecho, ' + nombre.split(' ')[0] + '!' : 'Te hemos dado de baja';\nconst texto = esDemo\n  ? 'Hemos recibido tu solicitud. Un especialista de RutaLogic te escribirá en menos de 24 horas laborables para cerrar el día y la hora de tu demo de 15 minutos.'\n  : 'No volverás a recibir emails comerciales de RutaLogic. Hemos registrado tu decisión conforme al RGPD. Si ha sido un error, responde a cualquiera de nuestros emails.';\nconst html = '<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>RutaLogic</title></head>'\n  + '<body style=\"margin:0;background:#F4F1EA;font-family:Helvetica,Arial,sans-serif;color:#1B2433;\">'\n  + '<div style=\"max-width:520px;margin:64px auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(14,42,71,.08)\">'\n  + '<div style=\"background:#0E2A47;padding:22px 28px;font-size:22px;font-weight:700;color:#fff\">Ruta<span style=\"color:#FF6A3D\">Logic</span></div>'\n  + '<div style=\"padding:32px 28px\"><h1 style=\"margin:0 0 12px;font-size:24px\">' + titulo + '</h1><p style=\"margin:0;font-size:16px;line-height:1.6;color:#3A4A5E\">' + texto + '</p></div></div></body></html>';\nconst esc = (t) => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nreturn { json: {\n  page_id: lead.id,\n  page_url: lead.url,\n  accion: p.accion,\n  estado_nuevo: esDemo ? 'Respondido' : 'Baja',\n  intencion: esDemo ? 'Interesado en reunión' : 'Baja',\n  resumen: esDemo ? 'El lead ha pulsado el botón de reservar demo en el email' : 'El lead se ha dado de baja desde el enlace del email',\n  telegram_html: (esDemo ? '🎯 <b>' + esc(nombre) + ' quiere una demo</b>\\nHa pulsado el botón del email. Llámale hoy.' : '🔕 <b>' + esc(nombre) + ' se ha dado de baja</b>\\nSecuencia detenida (RGPD).') + '\\n<a href=\"' + lead.url + '\">Abrir ficha en Notion</a>',\n  html,\n} };\n"
+      }
+    },
+    {
+      "id": "6f709a5a-552d-4782-80ca-d6b582c50bb8",
+      "name": "Notion · Aplicar demo o baja",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        1840,
+        3000
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.page_id }}"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Estado secuencia|select",
+              "selectValue": "={{ $json.estado_nuevo }}"
+            },
+            {
+              "key": "Intención respuesta|select",
+              "selectValue": "={{ $json.intencion }}"
+            },
+            {
+              "key": "Último contacto|date",
+              "includeTime": true,
+              "date": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "a69d1a0e-93c0-4f3b-a755-be35342e3dfc",
+      "name": "Notion · Historial · Clic en enlace",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        2080,
+        3000
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "dataSourceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "42766b34-2402-8196-970a-000bead6b501",
+          "cachedResultName": "Interacciones"
+        },
+        "title": "={{ $('Preparar acción del enlace').item.json.accion === \"baja\" ? \"🔕 Baja desde el email\" : \"🎯 Pidió demo desde el email\" }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Lead|relation",
+              "relationValue": [
+                "={{ $('Preparar acción del enlace').item.json.page_id }}"
+              ]
+            },
+            {
+              "key": "Tipo|select",
+              "selectValue": "={{ $('Preparar acción del enlace').item.json.accion === \"baja\" ? \"Baja\" : \"Respuesta recibida\" }}"
+            },
+            {
+              "key": "Canal|select",
+              "selectValue": "Web"
+            },
+            {
+              "key": "Contenido|rich_text",
+              "textContent": "={{ $('Preparar acción del enlace').item.json.resumen }}"
+            },
+            {
+              "key": "Fecha|date",
+              "includeTime": true,
+              "date": "={{ $now.toISO() }}"
+            },
+            {
+              "key": "Execution ID|rich_text",
+              "textContent": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "icon": "🔗"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "523826a6-6e88-4778-a6eb-b99f2b2f4ee9",
+      "name": "Telegram · Avisar del clic",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2320,
+        3000
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG · Parámetros globales').item.json.TELEGRAM_CHAT_ID }}",
+        "text": "={{ $('Preparar acción del enlace').item.json.telegram_html }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "webhookId": "29533db4-c4c5-487e-bbfa-569e32bcd9b4",
+      "credentials": {
+        "telegramApi": {
+          "id": "AuwFnzuRTMX3jpdw",
+          "name": "Gangsta"
+        }
+      }
+    },
+    {
+      "id": "f5f3304d-1c5a-424f-a60b-e4da4c1a51c1",
+      "name": "Responder · Página de confirmación",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        2560,
+        3000
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $('Preparar acción del enlace').item.json.html }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "5faea761-18ac-41b8-91ba-59b74ea2390c",
+      "name": "Responder · Enlace no válido (403)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1600,
+        3260
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><title>RutaLogic</title></head><body style=\"font-family:Helvetica,Arial,sans-serif;background:#F4F1EA;color:#1B2433;text-align:center;padding:80px 16px\"><h1>Enlace no válido o caducado</h1><p>Si necesitas ayuda, responde a cualquiera de nuestros emails.</p></body></html>",
+        "options": {
+          "responseCode": 403,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "321d5a12-2e3d-42e5-ae57-8fa7c3b25f9a",
+      "name": "Notion · Buscar lead por email (anti-duplicados)",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        3200,
+        400
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "getAll",
+        "dataSourceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "42766b34-2402-812d-b27a-000b5be8edb6",
+          "cachedResultName": "Leads"
+        },
+        "returnAll": false,
+        "limit": 1,
+        "filterType": "manual",
+        "matchType": "allFilters",
+        "filters": {
+          "conditions": [
+            {
+              "key": "Email|email",
+              "condition": "equals",
+              "richTextValue": "={{ $json.email }}"
+            }
+          ]
+        },
+        "simple": true,
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "alwaysOutputData": true,
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "fdf1e5c5-ba3e-4753-a437-a671f63b4d5e",
+      "name": "IF · ¿El lead ya existe en el CRM?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3440,
+        400
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "6afb4148-8f9e-4643-bf06-7fe06254af33",
+      "name": "Notion · Actualizar lead existente (sin reiniciar secuencia)",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        3700,
+        180
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Nº envíos formulario|number",
+              "numberValue": "={{ (Number(Object.entries($json).find(([k]) => k.includes('formulario'))?.[1]) || 1) + 1 }}"
+            },
+            {
+              "key": "Score reglas|number",
+              "numberValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.score_reglas }}"
+            },
+            {
+              "key": "Score IA|number",
+              "numberValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.score_ia ?? 0 }}"
+            },
+            {
+              "key": "Score final|number",
+              "numberValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.score_final }}"
+            },
+            {
+              "key": "Segmento|select",
+              "selectValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.segmento }}"
+            },
+            {
+              "key": "Razones IA|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.razones_ia }}"
+            },
+            {
+              "key": "Problema|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.problema }}"
+            },
+            {
+              "key": "Última ejecución|rich_text",
+              "textContent": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "431ac510-54f7-4161-ae14-5410d5723625",
+      "name": "Notion · Historial · Reenvío de formulario",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        3940,
+        180
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "dataSourceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "42766b34-2402-8196-970a-000bead6b501",
+          "cachedResultName": "Interacciones"
+        },
+        "title": "={{ \"🔁 Reenvío del formulario · score \" + $('Fusionar score final (60% reglas + 40% IA)').item.json.score_final }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Lead|relation",
+              "relationValue": [
+                "={{ $('Notion · Buscar lead por email (anti-duplicados)').item.json.id }}"
+              ]
+            },
+            {
+              "key": "Tipo|select",
+              "selectValue": "Reenvío formulario"
+            },
+            {
+              "key": "Canal|select",
+              "selectValue": "Formulario"
+            },
+            {
+              "key": "Contenido|rich_text",
+              "textContent": "={{ \"No se crea un duplicado ni se reinicia la secuencia. Nuevo mensaje: \" + $('Fusionar score final (60% reglas + 40% IA)').item.json.problema }}"
+            },
+            {
+              "key": "Fecha|date",
+              "includeTime": true,
+              "date": "={{ $now.toISO() }}"
+            },
+            {
+              "key": "Execution ID|rich_text",
+              "textContent": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "icon": "🔁"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "95438e49-8279-44c5-b49f-71c7848e1a43",
+      "name": "Telegram · Aviso de lead repetido",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4180,
+        180
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG · Parámetros globales').item.json.TELEGRAM_CHAT_ID }}",
+        "text": "=🔁 <b>{{ $('Fusionar score final (60% reglas + 40% IA)').item.json.nombre_completo }}</b> ({{ $('Fusionar score final (60% reglas + 40% IA)').item.json.empresa }}) ha vuelto a pedir la demo.\nNo se ha creado un duplicado: ficha actualizada (score {{ $('Fusionar score final (60% reglas + 40% IA)').item.json.score_final }} · {{ $('Fusionar score final (60% reglas + 40% IA)').item.json.segmento }}).\n<a href=\"{{ $('Notion · Buscar lead por email (anti-duplicados)').item.json.url }}\">Abrir ficha en Notion</a>",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "webhookId": "c1a06278-884b-4dd4-8fdb-a46979de0f6b",
+      "credentials": {
+        "telegramApi": {
+          "id": "AuwFnzuRTMX3jpdw",
+          "name": "Gangsta"
+        }
+      }
+    },
+    {
+      "id": "e2493c40-a351-42a0-9932-5f8174cfe998",
+      "name": "Notion · Crear lead nuevo en el CRM",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        3700,
+        620
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "dataSourceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "42766b34-2402-812d-b27a-000b5be8edb6",
+          "cachedResultName": "Leads"
+        },
+        "title": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.nombre_completo }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Email|email",
+              "emailValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.email }}"
+            },
+            {
+              "key": "Lead ID|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.lead_id }}"
+            },
+            {
+              "key": "Token enlaces|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.token }}"
+            },
+            {
+              "key": "Empresa|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.empresa }}"
+            },
+            {
+              "key": "Web|url",
+              "urlValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.web }}",
+              "ignoreIfEmpty": true
+            },
+            {
+              "key": "Teléfono|phone_number",
+              "phoneValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.telefono }}"
+            },
+            {
+              "key": "Cargo|select",
+              "selectValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.cargo }}"
+            },
+            {
+              "key": "Flota|select",
+              "selectValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.flota }}"
+            },
+            {
+              "key": "Sector|select",
+              "selectValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.sector }}"
+            },
+            {
+              "key": "Herramienta actual|select",
+              "selectValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.herramienta }}"
+            },
+            {
+              "key": "Plazo|select",
+              "selectValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.plazo }}"
+            },
+            {
+              "key": "Presupuesto|select",
+              "selectValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.presupuesto }}"
+            },
+            {
+              "key": "Problema|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.problema }}"
+            },
+            {
+              "key": "Tipo email|select",
+              "selectValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.tipo_email }}"
+            },
+            {
+              "key": "MX válido|checkbox",
+              "checkboxValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.mx_valido }}"
+            },
+            {
+              "key": "Resumen empresa|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.resumen_empresa }}"
+            },
+            {
+              "key": "Score reglas|number",
+              "numberValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.score_reglas }}"
+            },
+            {
+              "key": "Score IA|number",
+              "numberValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.score_ia ?? 0 }}"
+            },
+            {
+              "key": "Score final|number",
+              "numberValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.score_final }}"
+            },
+            {
+              "key": "Segmento|select",
+              "selectValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.segmento }}"
+            },
+            {
+              "key": "Desglose score|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.desglose_score }}"
+            },
+            {
+              "key": "Razones IA|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.razones_ia }}"
+            },
+            {
+              "key": "Dolor principal|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.dolor_principal }}"
+            },
+            {
+              "key": "Ángulo personalización|rich_text",
+              "textContent": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.angulo }}"
+            },
+            {
+              "key": "Modo scoring|select",
+              "selectValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.modo_scoring }}"
+            },
+            {
+              "key": "Estado secuencia|select",
+              "selectValue": "Activa"
+            },
+            {
+              "key": "Paso actual|number",
+              "numberValue": 0
+            },
+            {
+              "key": "Nº envíos formulario|number",
+              "numberValue": 1
+            },
+            {
+              "key": "Consentimiento RGPD|checkbox",
+              "checkboxValue": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.consentimiento }}"
+            },
+            {
+              "key": "Fecha consentimiento|date",
+              "includeTime": true,
+              "date": "={{ $('Fusionar score final (60% reglas + 40% IA)').item.json.fecha_alta }}"
+            },
+            {
+              "key": "Origen|select",
+              "selectValue": "Formulario web"
+            },
+            {
+              "key": "Última ejecución|rich_text",
+              "textContent": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "icon": "🚚"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "9b1ab821-5fb8-4ebc-bd73-973714077c78",
+      "name": "Preparar secuencia según segmento",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3940,
+        620
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Define la secuencia de follow-up según el segmento. delay_dias = días de espera ANTES de ese paso.\nconst l = $('Fusionar score final (60% reglas + 40% IA)').item.json;\nconst page = $json;\nconst esc = (t) => String(t ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst planes = {\n  Hot: [\n    { delay_dias: 0, objetivo: 'Agradecer la solicitud, conectar con su problema concreto y proponer una llamada de 15 minutos esta misma semana.', cta: 'Reservar 15 minutos' },\n    { delay_dias: 1, objetivo: 'Compartir cómo una distribuidora de su sector dejó de planificar en Excel y redujo kilómetros, y volver a proponer la llamada.', cta: 'Ver cómo funcionaría en mi flota' },\n    { delay_dias: 2, objetivo: 'Último mensaje breve y directo: preguntar si prefieren que les llamemos en otro momento o si lo dejamos aquí, con tono amable.', cta: 'Reservar 15 minutos' },\n  ],\n  Warm: [\n    { delay_dias: 0, objetivo: 'Explicar en pocas frases cómo RutaLogic resuelve su problema y ofrecer una estimación de ahorro para su flota.', cta: 'Quiero mi estimación de ahorro' },\n    { delay_dias: 2, objetivo: 'Contar un caso de éxito de una empresa de su sector y el resultado conseguido.', cta: 'Ver una demo de 15 minutos' },\n    { delay_dias: 3, objetivo: 'Resolver la objeción más típica: cambiar desde su herramienta actual sin parar la operación (implantación en 2 semanas).', cta: 'Resolver mis dudas en una llamada' },\n    { delay_dias: 5, objetivo: 'Cierre: preguntar si lo vemos en 15 minutos o prefieren retomarlo más adelante.', cta: 'Reservar 15 minutos' },\n  ],\n  Cold: [\n    { delay_dias: 0, objetivo: 'Aportar valor sin presión comercial: 3 claves para dejar de planificar rutas en Excel.', cta: 'Ver cómo lo hace RutaLogic' },\n    { delay_dias: 7, objetivo: 'Contenido educativo: los errores más comunes que disparan los kilómetros en vacío y cómo evitarlos.', cta: 'Ver cómo lo hace RutaLogic' },\n    { delay_dias: 14, objetivo: 'Reactivación con una pregunta de cualificación: cuántos vehículos tienen y cuándo se plantean mejorar la planificación.', cta: 'Hablar con el equipo' },\n  ],\n};\nreturn { json: {\n  ...l,\n  page_id: page.id,\n  page_url: page.url,\n  plan: planes[l.segmento] || planes.Cold,\n  paso_actual: 0,\n  tg_hot: '🔥 <b>Lead HOT · ' + l.score_final + '/100</b>\\n'\n    + '<b>' + esc(l.nombre_completo) + '</b> · ' + esc(l.cargo) + ' en <b>' + esc(l.empresa) + '</b>\\n'\n    + '🚚 Flota: ' + esc(l.flota) + ' · ' + esc(l.sector) + ' · Plazo: ' + esc(l.plazo) + '\\n'\n    + '📞 ' + esc(l.telefono || 'sin teléfono') + ' · ✉️ ' + esc(l.email) + '\\n\\n'\n    + '💡 <b>Dolor:</b> ' + esc(l.dolor_principal) + '\\n'\n    + '🧠 <b>Por qué es HOT:</b> ' + esc(l.razones_ia) + '\\n'\n    + '🏢 <b>Empresa:</b> ' + esc(l.resumen_empresa) + '\\n'\n    + '📊 Reglas ' + l.score_reglas + ' · IA ' + (l.score_ia ?? '—') + ' · ' + esc(l.modo_scoring) + '\\n'\n    + '<a href=\"' + page.url + '\">Abrir ficha en Notion</a>',\n} };\n"
+      }
+    },
+    {
+      "id": "bc0d5132-d312-4954-bad8-ef1d60f5ae75",
+      "name": "IF · ¿Es un lead HOT?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4180,
+        620
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.segmento }}",
+              "rightValue": "Hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "de9e2f21-4ae3-4302-aaf3-6477a2c2d55d",
+      "name": "Telegram · Alerta lead HOT con botones",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        4420,
+        480
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('CONFIG · Parámetros globales').item.json.TELEGRAM_CHAT_ID }}",
+        "text": "={{ $json.tg_hot }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "📞 Lo llamo yo",
+                    "additionalFields": {
+                      "callback_data": "=own:{{ $json.page_id }}"
+                    }
+                  },
+                  {
+                    "text": "📅 Enviar agenda",
+                    "additionalFields": {
+                      "callback_data": "=agd:{{ $json.page_id }}"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "🗑 Descartar",
+                    "additionalFields": {
+                      "callback_data": "=drop:{{ $json.page_id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "webhookId": "6f43104e-3b10-409a-94d9-fa5aec5fcb77",
+      "credentials": {
+        "telegramApi": {
+          "id": "AuwFnzuRTMX3jpdw",
+          "name": "Gangsta"
+        }
+      }
+    },
+    {
+      "id": "2929d5c8-741f-4b80-826f-641098726d78",
+      "name": "Motor de secuencia · ¿Siguiente paso?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4680,
+        900
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Motor de la secuencia: calcula el siguiente paso pendiente. En la 1ª vuelta lee el estado inicial;\n// en las siguientes, el estado que devuelve \"Avanzar al siguiente paso\" (bucle).\nconst st = $json.seq_state ? $json.seq_state : $('Preparar secuencia según segmento').item.json;\nconst cfg = $('CONFIG · Parámetros globales').item.json;\nconst idx = Number(st.paso_actual || 0);\nconst paso = st.plan[idx];\nreturn { json: {\n  ...st,\n  hay_paso: Boolean(paso),\n  paso: idx + 1,\n  total_pasos: st.plan.length,\n  delay_dias: paso ? paso.delay_dias : 0,\n  objetivo: paso ? paso.objetivo : '',\n  cta: paso ? paso.cta : '',\n  demo_mode: Boolean(cfg.DEMO_MODE),\n  prompt_email: paso ? [\n    'Segmento del lead: ' + st.segmento + ' · Paso ' + (idx + 1) + ' de ' + st.plan.length,\n    'Objetivo de este email: ' + paso.objetivo,\n    'Texto del botón (ya aparece debajo del email): ' + paso.cta,\n    'Nombre de pila: ' + st.nombre + ' · Empresa: ' + st.empresa + ' · Cargo: ' + st.cargo,\n    'Flota: ' + st.flota + ' vehículos · Sector: ' + st.sector + ' · Herramienta actual: ' + st.herramienta + ' · Plazo: ' + st.plazo,\n    'Su problema con sus palabras: ' + st.problema,\n    'Dolor principal detectado: ' + st.dolor_principal,\n    'Ángulo de personalización: ' + st.angulo,\n    'Qué hace su empresa (según su web): ' + st.resumen_empresa,\n  ].join('\\n') : '',\n} };\n"
+      }
+    },
+    {
+      "id": "85bea918-3f82-4fc2-b93c-d5bcdee9fd56",
+      "name": "IF · ¿Quedan pasos en la secuencia?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4920,
+        900
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.hay_paso }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "297bb2ee-0490-4bf1-8adc-09bcdeba423e",
+      "name": "IF · ¿Envío inmediato (paso 1)?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5160,
+        900
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.delay_dias }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "035bc347-f0be-4d42-8974-0b2c2fe3d4d7",
+      "name": "Notion · Releer estado del lead (guard)",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        5900,
+        900
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "get",
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Motor de secuencia · ¿Siguiente paso?').item.json.page_id }}"
+        },
+        "simple": true
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "8ac7e6c4-d60e-49c5-9568-33fd31b945e4",
+      "name": "IF · ¿Modo demo activo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5400,
+        1040
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.demo_mode }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "f04b7a49-f177-4aab-99c5-c88a15dd5c86",
+      "name": "Wait · DEMO (1 día = 1 minuto)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5640,
+        960
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": "={{ $json.delay_dias }}",
+        "unit": "minutes"
+      },
+      "webhookId": "ed8d6f98-97a8-445e-a009-b56729fd7cf8"
+    },
+    {
+      "id": "4b1a25cf-62af-40de-838f-b5e7612e1f05",
+      "name": "Wait · PRODUCCIÓN (días reales)",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5640,
+        1160
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": "={{ $json.delay_dias }}",
+        "unit": "days"
+      },
+      "webhookId": "3eae69e2-f623-4269-a0ec-7dc58b016f60"
+    },
+    {
+      "id": "1e7013e0-4f06-47e2-ad68-c7b6bf28a1d5",
+      "name": "Notion · Marcar secuencia finalizada",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        5160,
+        1180
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.page_id }}"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Estado secuencia|select",
+              "selectValue": "Finalizada"
+            },
+            {
+              "key": "Próximo envío|date",
+              "includeTime": true,
+              "date": ""
+            }
+          ]
+        },
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "c9932aeb-3b3b-43bd-84ad-4a0b6ffd19d3",
+      "name": "IF · ¿La secuencia sigue activa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        6140,
+        900
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.property_estado_secuencia }}",
+              "rightValue": "Activa",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "1f0ce268-4da8-4fe1-ae8c-da34249112c1",
+      "name": "IA · Redactar email del paso",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        6420,
+        860
+      ],
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Motor de secuencia · ¿Siguiente paso?').item.json.prompt_email }}",
+        "hasOutputParser": true,
+        "needsFallback": true,
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessagePromptTemplate",
+              "message": "Eres el SDR de RutaLogic, un SaaS de planificación de rutas para distribuidoras con flota propia. Escribes emails de seguimiento en español de España, tuteando, con tono cercano, profesional y frases cortas.\n\nReglas obligatorias:\n- Cuerpo de 70 a 150 palabras, en 2 o 3 párrafos separados por una línea en blanco. Asunto de menos de 60 caracteres, sin emojis.\n- Empieza con \"Hola\" seguido del nombre de pila real del lead y una coma. Menciona su empresa por su nombre real.\n- Conecta con su problema concreto usando sus propias palabras.\n- Cumple el objetivo del paso. Una sola llamada a la acción coherente con el texto del botón (el botón ya aparece debajo: no escribas enlaces).\n- Solo puedes usar estos datos de RutaLogic: reduce de media un 15% los kilómetros; la planificación diaria pasa de horas a minutos; implantación en 2 semanas; precio desde 39 euros por vehículo y mes; importación directa desde Excel o el ERP. No inventes clientes, cifras ni casos con nombre propio.\n- Prohibido: corchetes, llaves, marcadores para rellenar, firmas, despedidas con nombre, HTML o markdown.\n- Si no es el primer paso, aporta algo nuevo respecto al anterior."
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "2104daeb-c8d1-4451-a33d-d8d2ba68984e",
+      "name": "OpenAI · gpt-4.1-mini (copy)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        6300,
+        1140
+      ],
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "id",
+          "value": "gpt-4.1-mini"
+        },
+        "responsesApiEnabled": false,
+        "options": {
+          "temperature": 0.6,
+          "timeout": 45000,
+          "maxRetries": 2
+        }
+      },
+      "credentials": {
+        "openAiApi": {
+          "id": "fftiuSz7AA8eZX0F",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "id": "0eb85478-bcfc-4ae9-84cb-0d40cd451256",
+      "name": "OpenRouter · Gemini Flash (fallback copy)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        6440,
+        1140
+      ],
+      "parameters": {
+        "model": "google/gemini-2.5-flash",
+        "options": {
+          "temperature": 0.6,
+          "timeout": 45000,
+          "maxRetries": 2
+        }
+      },
+      "credentials": {
+        "openRouterApi": {
+          "id": "OQz4VT0IWIKq68yu",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "id": "db254788-d5ef-4d38-a4cf-61a54294cd1d",
+      "name": "Parser · Asunto + cuerpo",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        6580,
+        1140
+      ],
+      "parameters": {
+        "schemaType": "fromJson",
+        "jsonSchemaExample": "{\"asunto\": \"Laura, tus rutas en minutos\", \"cuerpo\": \"Hola Laura,\\n\\nPárrafo 1...\\n\\nPárrafo 2...\"}"
+      }
+    },
+    {
+      "id": "f08ac652-6a77-4b5c-882f-27c6199cef2f",
+      "name": "Validar email (anti-placeholders) y montar HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6780,
+        860
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Guardarraíles del email: (1) sin placeholders tipo [nombre], {{ }}, undefined, lorem…\n// (2) debe mencionar el nombre y la empresa reales  (3) longitud y asunto razonables\n// (4) solo cifras de la lista blanca. Si algo falla → plantilla determinista validada.\nconst s = $('Motor de secuencia · ¿Siguiente paso?').item.json;\nconst cfg = $('CONFIG · Parámetros globales').item.json;\nconst ia = $json.output && typeof $json.output === 'object' ? $json.output : {};\nconst PLACEHOLDER = /\\[[^\\]]*\\]|\\{\\{|\\}\\}|\\{[a-z_]+\\}|\\bundefined\\b|\\bnull\\b|lorem|ipsum|\\bXXX\\b|\\bTODO\\b|<[^>]+>|\\bnombre del (cliente|lead)\\b|\\btu empresa\\b/i;\nconst PERMITIDOS = ['15%', '15 %'];\nconst norm = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();\nconst fallos = [];\nconst asuntoIa = String(ia.asunto || '').trim();\nconst cuerpoIa = String(ia.cuerpo || '').trim();\nconst texto = asuntoIa + '\\n' + cuerpoIa;\nif (!asuntoIa || !cuerpoIa) fallos.push('IA sin respuesta');\nif (PLACEHOLDER.test(texto)) fallos.push('Placeholder detectado');\nif (!norm(cuerpoIa).includes(norm(s.nombre))) fallos.push('No menciona el nombre');\nif (!norm(cuerpoIa).includes(norm(s.empresa).split(' ')[0])) fallos.push('No menciona la empresa');\nconst palabras = cuerpoIa.split(/\\s+/).filter(Boolean).length;\nif (palabras < 40 || palabras > 200) fallos.push('Longitud fuera de rango (' + palabras + ' palabras)');\nif (asuntoIa.length > 80) fallos.push('Asunto demasiado largo');\nconst pct = texto.match(/\\d+\\s?%/g) || [];\nif (pct.some((p) => !PERMITIDOS.includes(p))) fallos.push('Cifra no autorizada: ' + pct.join(', '));\n\n// Plantillas deterministas (respaldo) — sin variables sin resolver\nconst n = s.nombre, e = s.empresa;\nconst dolor = String(s.dolor_principal || '').replace(/[\\[\\]{}<>]/g, '');\nconst plantillas = {\n  Hot: [\n    ['Hola ' + n + ', ' + e + ' y sus rutas', 'Gracias por pedir la demo de RutaLogic. Nos has contado que vuestro reto es: \"' + dolor + '\". Es justo lo que resolvemos: planificar las rutas de toda la flota en minutos y recortar de media un 15% los kilómetros.\\n\\n¿Te encaja una llamada de 15 minutos esta semana? Te enseño cómo quedaría con los datos de ' + e + '.'],\n    [n + ', así lo resolvió una distribuidora como ' + e, 'Te escribo con un ejemplo cercano: una distribuidora de ' + (s.sector || 'vuestro sector').toLowerCase() + ' que planificaba en Excel pasó a generar sus rutas en minutos y redujo de media un 15% los kilómetros.\\n\\nCreo que en ' + e + ' el impacto podría ser parecido. ¿Lo vemos juntos en 15 minutos?'],\n    ['¿Lo dejamos para otro momento, ' + n + '?', 'No quiero llenarte la bandeja de entrada. Si ahora no es buen momento para ' + e + ', dímelo y lo retomamos más adelante.\\n\\nY si te apetece verlo, reserva 15 minutos y te enseño RutaLogic con vuestros propios datos.'],\n  ],\n  Warm: [\n    [n + ', una idea para las rutas de ' + e, 'Gracias por tu interés en RutaLogic. Con vuestra flota (' + s.flota + ' vehículos), automatizar la planificación suele ahorrar horas cada día y de media un 15% de kilómetros.\\n\\nSi quieres, preparo una estimación de ahorro para ' + e + ' sin compromiso.'],\n    ['Un caso real del sector ' + (s.sector || '').toLowerCase() + ' para ' + e, 'Hola ' + n + ', te comparto un caso: una empresa de ' + (s.sector || 'vuestro sector').toLowerCase() + ' con un equipo de tráfico parecido al vuestro dejó el Excel y ahora planifica en minutos.\\n\\n¿Te enseño en 15 minutos cómo lo aplicaríamos en ' + e + '?'],\n    [n + ', cambiar de herramienta sin parar la operación', 'Una duda habitual es cómo cambiar sin frenar el día a día. En RutaLogic la implantación se hace en 2 semanas: importamos vuestros datos y formamos al equipo de ' + e + ' sobre la marcha.\\n\\n¿Resolvemos tus dudas en una llamada corta?'],\n    ['¿Lo vemos o lo retomamos más adelante, ' + n + '?', 'Te escribo por última vez sobre RutaLogic. Si mejorar la planificación de rutas en ' + e + ' encaja ahora, reserva 15 minutos.\\n\\nSi prefieres retomarlo más adelante, responde a este email y lo apuntamos.'],\n  ],\n  Cold: [\n    ['3 claves para dejar de planificar rutas en Excel, ' + n, 'Hola ' + n + ', gracias por tu interés. Te dejo tres claves que vemos en muchas empresas como ' + e + ': centralizar pedidos y direcciones, fijar ventanas horarias realistas y medir los kilómetros en vacío.\\n\\nSi en algún momento quieres ver cómo lo automatiza RutaLogic, aquí estamos.'],\n    ['Los kilómetros en vacío que se escapan, ' + n, 'Uno de los errores más comunes es repartir sin agrupar por zonas y sin tener en cuenta el retorno. En empresas como ' + e + ' corregirlo reduce mucho los kilómetros en vacío.\\n\\nTe lo cuento con más detalle cuando quieras.'],\n    [n + ', una pregunta rápida sobre ' + e, '¿Cuántos vehículos movéis hoy en ' + e + ' y cuándo os planteáis mejorar la planificación de rutas?\\n\\nCon esa información te digo, sin compromiso, si RutaLogic tiene sentido para vosotros.'],\n  ],\n};\nlet asunto = asuntoIa, cuerpo = cuerpoIa, modo = 'IA';\nif (fallos.length) {\n  const t = (plantillas[s.segmento] || plantillas.Cold)[s.paso - 1] || plantillas.Cold[0];\n  asunto = t[0]; cuerpo = t[1]; modo = 'Plantilla (fallback)';\n}\nif (PLACEHOLDER.test(asunto + cuerpo)) throw new Error('El email del paso ' + s.paso + ' contiene un placeholder sin resolver y se ha bloqueado');\n\nconst esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst parrafos = cuerpo.split(/\\n{1,}/).map((p) => p.trim()).filter(Boolean)\n  .map((p) => '<p style=\"margin:0 0 16px;font-size:15px;line-height:1.6;color:#1B2433;\">' + esc(p) + '</p>').join('');\nconst saludo = /^hola\\b/i.test(cuerpo.trim()) ? '' : '<p style=\"margin:0 0 16px;font-size:15px;line-height:1.6;color:#1B2433;\">Hola ' + esc(n) + ',</p>';\nconst html = '<div style=\"background:#F4F1EA;padding:24px 0;font-family:Helvetica,Arial,sans-serif;\">'\n  + '<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" style=\"max-width:560px;margin:0 auto;background:#FFFFFF;border-radius:12px;overflow:hidden;\">'\n  + '<tr><td style=\"background:#0E2A47;padding:20px 28px;\"><span style=\"font-size:20px;font-weight:700;color:#FFFFFF;letter-spacing:-0.3px;\">Ruta<span style=\"color:#FF6A3D;\">Logic</span></span>'\n  + '<span style=\"float:right;font-size:12px;color:#9FB3C8;line-height:28px;\">Planificación inteligente de rutas</span></td></tr>'\n  + '<tr><td style=\"padding:28px;\">' + saludo + parrafos\n  + '<p style=\"margin:24px 0;\"><a href=\"' + s.url_agenda + '\" style=\"background:#FF6A3D;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:8px;display:inline-block;\">' + esc(s.cta) + ' →</a></p>'\n  + '<p style=\"margin:0;font-size:15px;line-height:1.6;color:#1B2433;\">Un saludo,<br><strong>' + esc(cfg.FIRMA_NOMBRE) + '</strong><br><span style=\"color:#5B6B7F;\">' + esc(cfg.FIRMA_CARGO) + '</span></p>'\n  + '</td></tr>'\n  + '<tr><td style=\"padding:16px 28px;background:#F8FAFC;border-top:1px solid #E5EAF0;font-size:11px;line-height:1.5;color:#7A8899;\">'\n  + 'Recibes este email porque solicitaste información en rutalogic.es y aceptaste la política de privacidad. '\n  + '<a href=\"' + s.url_baja + '\" style=\"color:#7A8899;\">Darme de baja</a></td></tr>'\n  + '</table></div>';\nconst espera = (d) => cfg.DEMO_MODE ? d * 60 * 1000 : d * 24 * 3600 * 1000;\nconst siguiente = s.plan[s.paso];\nreturn { json: {\n  ...s,\n  email_asunto: asunto,\n  email_texto: cuerpo,\n  email_html: html,\n  copy_mode: modo,\n  validacion: fallos.length ? fallos.join(' · ') : 'OK',\n  proximo_envio: siguiente ? new Date(Date.now() + espera(siguiente.delay_dias)).toISOString() : '',\n  paso_actual: s.paso,\n} };\n"
+      }
+    },
+    {
+      "id": "0cc65330-8c9d-4c2a-a9ac-c4683ee03e05",
+      "name": "Gmail · Enviar email de seguimiento",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        7020,
+        860
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.email }}",
+        "subject": "={{ $json.email_asunto }}",
+        "emailType": "html",
+        "message": "={{ $json.email_html }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "={{ $('CONFIG · Parámetros globales').item.json.REMITENTE }}"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 5000,
+      "webhookId": "74514169-4d7d-4ee7-909f-564d92327be7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wOMJqxoZWLUQZgNR",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "id": "42aa8292-3155-4b1e-b04f-4e26fb6ef6b8",
+      "name": "Notion · Registrar paso enviado en el lead",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        7260,
+        860
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "update",
+        "pageId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Validar email (anti-placeholders) y montar HTML').item.json.page_id }}"
+        },
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Paso actual|number",
+              "numberValue": "={{ $('Validar email (anti-placeholders) y montar HTML').item.json.paso }}"
+            },
+            {
+              "key": "Último contacto|date",
+              "includeTime": true,
+              "date": "={{ $now.toISO() }}"
+            },
+            {
+              "key": "Próximo envío|date",
+              "includeTime": true,
+              "date": "={{ $('Validar email (anti-placeholders) y montar HTML').item.json.proximo_envio }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "d9464fd5-e190-4d02-bdc4-125a0f4a947c",
+      "name": "Notion · Historial · Email enviado",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        7500,
+        860
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "dataSourceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "42766b34-2402-8196-970a-000bead6b501",
+          "cachedResultName": "Interacciones"
+        },
+        "title": "={{ \"✉️ Paso \" + $('Validar email (anti-placeholders) y montar HTML').item.json.paso + \"/\" + $('Validar email (anti-placeholders) y montar HTML').item.json.total_pasos + \" · \" + $('Validar email (anti-placeholders) y montar HTML').item.json.email_asunto }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Lead|relation",
+              "relationValue": [
+                "={{ $('Validar email (anti-placeholders) y montar HTML').item.json.page_id }}"
+              ]
+            },
+            {
+              "key": "Tipo|select",
+              "selectValue": "Email enviado"
+            },
+            {
+              "key": "Paso|number",
+              "numberValue": "={{ $('Validar email (anti-placeholders) y montar HTML').item.json.paso }}"
+            },
+            {
+              "key": "Canal|select",
+              "selectValue": "Email"
+            },
+            {
+              "key": "Asunto|rich_text",
+              "textContent": "={{ $('Validar email (anti-placeholders) y montar HTML').item.json.email_asunto }}"
+            },
+            {
+              "key": "Contenido|rich_text",
+              "textContent": "={{ $('Validar email (anti-placeholders) y montar HTML').item.json.email_texto.slice(0, 1900) }}"
+            },
+            {
+              "key": "Modo copy|select",
+              "selectValue": "={{ $('Validar email (anti-placeholders) y montar HTML').item.json.copy_mode }}"
+            },
+            {
+              "key": "Fecha|date",
+              "includeTime": true,
+              "date": "={{ $now.toISO() }}"
+            },
+            {
+              "key": "Execution ID|rich_text",
+              "textContent": "={{ $execution.id }}"
+            }
+          ]
+        },
+        "options": {
+          "icon": "✉️"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "083215b7-fcda-4215-906a-f9f724a7c47f",
+      "name": "Avanzar al siguiente paso",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        7740,
+        860
+      ],
+      "parameters": {
+        "mode": "manual",
+        "includeOtherFields": false,
+        "assignments": {
+          "assignments": [
+            {
+              "id": "adv-state",
+              "name": "seq_state",
+              "value": "={{ $('Validar email (anti-placeholders) y montar HTML').item.json }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2200f526-f276-4254-bb4e-63e6f18c945a",
+      "name": "Fin · Secuencia detenida (respondió, baja o asignada)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        6380,
+        1120
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "5149ac18-7a32-40f9-bd5b-1f8482df03bf",
+      "name": "Sticky Note 896707b0",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -300
+      ],
+      "parameters": {
+        "content": "# 🚚 RutaLogic · Lead Engine\n**Entregable 3 · M4 · Automatización de Ventas** — Máster en Automation & AI (Nuclio Digital School)\n**Alumno:** Amancio Casares\n\nCiclo comercial completo: **Formulario → Validación y enriquecimiento → Scoring híbrido (reglas + IA) → CRM en Notion sin duplicados → Secuencias de follow-up por segmento → Stop-on-reply → Human-in-the-loop por Telegram**\n\n**4 entradas, 1 cerebro:** Formulario · Respuestas en Gmail · Botones de Telegram · Enlaces del email (demo/baja). Todas pasan por **CONFIG** y el **Router** las envía a su carril.\n\n🛡️ **Robustez:** reintentos en todos los nodos externos · fallback de modelo IA (OpenAI → OpenRouter) · fallback a reglas si la IA cae · plantilla segura si el email no pasa el validador · Error Workflow con alertas (Telegram + Gmail) y registro en Notion.\n\n⏱️ **Waits:** `DEMO_MODE = true` → 1 día = 1 minuto (para el vídeo). `DEMO_MODE = false` → días reales.",
+        "color": 7,
+        "width": 880,
+        "height": 560
+      }
+    },
+    {
+      "id": "c75ab8ee-2d4e-4160-95cf-96699fda7840",
+      "name": "Sticky Note a79a173a",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        288,
+        1600
+      ],
+      "parameters": {
+        "content": "## ⚙️ CONFIG + Router\nToda la configuración en un único nodo: **DEMO_MODE**, umbrales Hot/Warm, chat de Telegram, firma, URL de enlaces y **FORCE_ERROR** (simulacro de caída para probar el Error Workflow).\n\nEl **Router** detecta qué ha llegado y lo manda a su carril.",
+        "color": 7,
+        "width": 400,
+        "height": 288
+      }
+    },
+    {
+      "id": "7014e792-fbfa-4c2e-a822-f82a8070b8f4",
+      "name": "Sticky Note 6d241756",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        848,
+        112
+      ],
+      "parameters": {
+        "content": "## ① Captura, validación y enriquecimiento\n- Formulario n8n con **campos obligatorios** marcados, **RGPD** y honeypot anti-bots.\n- Normaliza (email en minúsculas, nombres capitalizados, URL), descarta emails **desechables o inválidos**.\n- **Lead ID = SHA-256(email)** e **idempotencia**: el mismo email en < 10 min no se procesa dos veces.\n- Enriquece: **registro MX** (DNS de Google) + lectura de la **web corporativa**. Si fallan, el flujo sigue.",
+        "color": 5,
+        "width": 1376,
+        "height": 640
+      }
+    },
+    {
+      "id": "a4df5ca9-2c61-4404-b2be-4835dfe631b1",
+      "name": "Sticky Note 994c9b50",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2304,
+        304
+      ],
+      "parameters": {
+        "content": "## ② Scoring híbrido (reglas + IA)\n1. **Reglas ICP (0-100):** flota, cargo, sector, herramienta, plazo, presupuesto; penaliza email gratuito o sin MX.\n2. **IA (gpt-4.1-mini, salida JSON estructurada)** con **fallback a Gemini vía OpenRouter**.\n3. **Fusión 60/40** con guardarraíl: la IA solo mueve el segmento **un nivel**. Si la IA cae → **solo reglas**.\n\n**Hot ≥ 75 · Warm 45-74 · Cold < 45**",
+        "color": 6,
+        "width": 784,
+        "height": 448
+      }
+    },
+    {
+      "id": "1d3fedeb-0172-4062-943f-063873f3070a",
+      "name": "Sticky Note dd1d4b72",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3168,
+        80
+      ],
+      "parameters": {
+        "content": "## ③ CRM en Notion · sin duplicados\n**Antes de crear, busca el email** en Notion › Leads.\n- **Existe** → actualiza la ficha, suma un envío, registra el reenvío y avisa. **No crea duplicado ni reinicia la secuencia.**\n- **Nuevo** → crea la ficha completa (scores, razones IA, consentimiento…) y prepara la secuencia de su segmento.\n- **HOT** → alerta inmediata al comercial por Telegram con **botones de acción**.",
+        "color": 4,
+        "width": 1376,
+        "height": 672
+      }
+    },
+    {
+      "id": "de9d0ca1-1355-4786-a108-9d338f7bd94c",
+      "name": "Sticky Note 03ec2b33",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        4656,
+        768
+      ],
+      "parameters": {
+        "content": "## ④ Motor de secuencias de follow-up (bucle)\n**Hot:** D0 · D+1 · D+3 — **Warm:** D0 · D+2 · D+5 · D+10 — **Cold:** D0 · D+7 · D+21\n\nEn cada vuelta:\n1. **Wait** con unidad explícita: **días** en producción, **minutos** en modo demo.\n2. **Guard:** relee el lead en Notion → si respondió, se dio de baja o lo asignó un comercial, **la secuencia se detiene**.\n3. La **IA redacta** el email del paso (con fallback de modelo).\n4. **Validador anti-placeholders** ([nombre], {{ }}, undefined…): si falla, usa una **plantilla segura**.\n5. Envía por Gmail (HTML de marca + **enlace de baja**), actualiza Notion y registra el historial.",
+        "color": 4,
+        "width": 3216,
+        "height": 544
+      }
+    },
+    {
+      "id": "fcaf69c5-0b63-412f-ba62-486f829e654d",
+      "name": "Sticky Note 5d62c32b",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        848,
+        1712
+      ],
+      "parameters": {
+        "content": "## ⑤ Respuestas del lead · stop-on-reply\nGmail Trigger (cada minuto) → ¿el remitente es un lead? → **la IA clasifica la intención** (reunión, pide info, objeción de precio, no ahora, baja, fuera de oficina).\n- Actualiza el estado: **la secuencia se detiene** (salvo respuesta automática de ausencia).\n- Avisa al comercial por Telegram y, si procede, **deja un borrador de respuesta en Gmail** para revisión humana.\n- Marca el email como procesado.",
+        "color": 2,
+        "width": 2704,
+        "height": 528
+      }
+    },
+    {
+      "id": "e69ade4e-f61c-4008-8c0f-0f2c08066783",
+      "name": "Sticky Note b35a53e8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        848,
+        2320
+      ],
+      "parameters": {
+        "content": "## ⑥ Human-in-the-loop · botones de Telegram\nEl comercial decide desde el móvil:\n**📞 Lo llamo yo** → se asigna y para la secuencia.\n**📅 Enviar agenda** → asigna y envía al lead un email con el enlace de reserva.\n**🗑 Descartar** → marca el lead como descartado.\nTodo queda registrado en el historial de Notion.",
+        "color": 1,
+        "width": 1840,
+        "height": 304
+      }
+    },
+    {
+      "id": "02d9dc24-d20e-415e-a959-98f8f07440da",
+      "name": "Sticky Note e13dd2ca",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        848,
+        2912
+      ],
+      "parameters": {
+        "content": "## ⑦ Enlaces del email · demo y baja (RGPD)\nCada email lleva enlaces firmados con un **token único por lead**.\n- **Reservar demo** → lead marcado como interesado + aviso urgente al comercial.\n- **Darme de baja** → secuencia detenida para siempre (RGPD).\nToken inválido → **403**. El lead ve una página de confirmación con la marca RutaLogic.",
+        "color": 3,
+        "width": 1840,
+        "height": 480
+      }
+    }
+  ],
+  "connections": {
+    "Formulario · Solicitud de demo RutaLogic": {
+      "main": [
+        [
+          {
+            "node": "CONFIG · Parámetros globales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CONFIG · Parámetros globales": {
+      "main": [
+        [
+          {
+            "node": "Router · ¿Qué evento ha llegado?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail Trigger · Respuestas de leads": {
+      "main": [
+        [
+          {
+            "node": "CONFIG · Parámetros globales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger · Botones del comercial": {
+      "main": [
+        [
+          {
+            "node": "CONFIG · Parámetros globales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook · Enlaces del email (demo / baja)": {
+      "main": [
+        [
+          {
+            "node": "CONFIG · Parámetros globales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Router · ¿Qué evento ha llegado?": {
+      "main": [
+        [
+          {
+            "node": "Normalizar, validar y firmar lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Extraer remitente y texto de la respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Interpretar botón pulsado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Leer parámetros del enlace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar, validar y firmar lead": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿Lead válido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Lead válido?": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿Simulacro de caída activado?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fin · Lead descartado (spam, email inválido, sin RGPD o duplicado)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Simulacro de caída activado?": {
+      "main": [
+        [
+          {
+            "node": "Simulacro · Forzar error (FORCE_ERROR)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "DNS · Verificar MX del dominio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DNS · Verificar MX del dominio": {
+      "main": [
+        [
+          {
+            "node": "Web · Leer la home de la empresa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Web · Leer la home de la empresa": {
+      "main": [
+        [
+          {
+            "node": "Extraer señales de la web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer señales de la web": {
+      "main": [
+        [
+          {
+            "node": "Scoring determinista (reglas ICP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scoring determinista (reglas ICP)": {
+      "main": [
+        [
+          {
+            "node": "IA · Analizar y puntuar el lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA · Analizar y puntuar el lead": {
+      "main": [
+        [
+          {
+            "node": "Fusionar score final (60% reglas + 40% IA)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fusionar score final (60% reglas + 40% IA)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI · gpt-4.1-mini (scoring)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "IA · Analizar y puntuar el lead",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter · Gemini Flash (fallback scoring)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "IA · Analizar y puntuar el lead",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Parser · Esquema del scoring IA": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "IA · Analizar y puntuar el lead",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fusionar score final (60% reglas + 40% IA)": {
+      "main": [
+        [
+          {
+            "node": "Notion · Buscar lead por email (anti-duplicados)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extraer remitente y texto de la respuesta": {
+      "main": [
+        [
+          {
+            "node": "Notion · ¿El remitente es un lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · ¿El remitente es un lead?": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿Es un lead del CRM?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Es un lead del CRM?": {
+      "main": [
+        [
+          {
+            "node": "IA · Clasificar intención de la respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fin · Email ajeno a RutaLogic (no se toca)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA · Clasificar intención de la respuesta": {
+      "main": [
+        [
+          {
+            "node": "Decidir acción según la intención",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI · gpt-4.1-mini (intención)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "IA · Clasificar intención de la respuesta",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter · Gemini Flash (fallback intención)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "IA · Clasificar intención de la respuesta",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Parser · Intención + borrador": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "IA · Clasificar intención de la respuesta",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decidir acción según la intención": {
+      "main": [
+        [
+          {
+            "node": "Notion · Actualizar estado tras la respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Actualizar estado tras la respuesta": {
+      "main": [
+        [
+          {
+            "node": "Notion · Historial · Respuesta recibida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Historial · Respuesta recibida": {
+      "main": [
+        [
+          {
+            "node": "Telegram · Avisar al comercial de la respuesta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram · Avisar al comercial de la respuesta": {
+      "main": [
+        [
+          {
+            "node": "Gmail · Marcar respuesta como procesada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · Marcar respuesta como procesada": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿Preparar borrador de respuesta?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Preparar borrador de respuesta?": {
+      "main": [
+        [
+          {
+            "node": "Gmail · Crear borrador de respuesta (revisión humana)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interpretar botón pulsado": {
+      "main": [
+        [
+          {
+            "node": "Telegram · Confirmar pulsación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram · Confirmar pulsación": {
+      "main": [
+        [
+          {
+            "node": "Notion · Aplicar decisión del comercial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Aplicar decisión del comercial": {
+      "main": [
+        [
+          {
+            "node": "Notion · Historial · Acción comercial",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Historial · Acción comercial": {
+      "main": [
+        [
+          {
+            "node": "Telegram · Confirmar acción en el chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram · Confirmar acción en el chat": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿Enviar agenda ahora?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Enviar agenda ahora?": {
+      "main": [
+        [
+          {
+            "node": "Notion · Leer datos del lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Leer datos del lead": {
+      "main": [
+        [
+          {
+            "node": "Gmail · Enviar enlace de agenda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leer parámetros del enlace": {
+      "main": [
+        [
+          {
+            "node": "Notion · Buscar lead por Lead ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Buscar lead por Lead ID": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿Token válido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Token válido?": {
+      "main": [
+        [
+          {
+            "node": "Preparar acción del enlace",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder · Enlace no válido (403)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar acción del enlace": {
+      "main": [
+        [
+          {
+            "node": "Notion · Aplicar demo o baja",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Aplicar demo o baja": {
+      "main": [
+        [
+          {
+            "node": "Notion · Historial · Clic en enlace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Historial · Clic en enlace": {
+      "main": [
+        [
+          {
+            "node": "Telegram · Avisar del clic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram · Avisar del clic": {
+      "main": [
+        [
+          {
+            "node": "Responder · Página de confirmación",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Buscar lead por email (anti-duplicados)": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿El lead ya existe en el CRM?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿El lead ya existe en el CRM?": {
+      "main": [
+        [
+          {
+            "node": "Notion · Actualizar lead existente (sin reiniciar secuencia)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notion · Crear lead nuevo en el CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Actualizar lead existente (sin reiniciar secuencia)": {
+      "main": [
+        [
+          {
+            "node": "Notion · Historial · Reenvío de formulario",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Historial · Reenvío de formulario": {
+      "main": [
+        [
+          {
+            "node": "Telegram · Aviso de lead repetido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Crear lead nuevo en el CRM": {
+      "main": [
+        [
+          {
+            "node": "Preparar secuencia según segmento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar secuencia según segmento": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿Es un lead HOT?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Es un lead HOT?": {
+      "main": [
+        [
+          {
+            "node": "Telegram · Alerta lead HOT con botones",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Motor de secuencia · ¿Siguiente paso?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram · Alerta lead HOT con botones": {
+      "main": [
+        [
+          {
+            "node": "Motor de secuencia · ¿Siguiente paso?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Motor de secuencia · ¿Siguiente paso?": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿Quedan pasos en la secuencia?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Quedan pasos en la secuencia?": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿Envío inmediato (paso 1)?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notion · Marcar secuencia finalizada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Envío inmediato (paso 1)?": {
+      "main": [
+        [
+          {
+            "node": "Notion · Releer estado del lead (guard)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF · ¿Modo demo activo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Releer estado del lead (guard)": {
+      "main": [
+        [
+          {
+            "node": "IF · ¿La secuencia sigue activa?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿Modo demo activo?": {
+      "main": [
+        [
+          {
+            "node": "Wait · DEMO (1 día = 1 minuto)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait · PRODUCCIÓN (días reales)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait · DEMO (1 día = 1 minuto)": {
+      "main": [
+        [
+          {
+            "node": "Notion · Releer estado del lead (guard)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait · PRODUCCIÓN (días reales)": {
+      "main": [
+        [
+          {
+            "node": "Notion · Releer estado del lead (guard)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF · ¿La secuencia sigue activa?": {
+      "main": [
+        [
+          {
+            "node": "IA · Redactar email del paso",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fin · Secuencia detenida (respondió, baja o asignada)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IA · Redactar email del paso": {
+      "main": [
+        [
+          {
+            "node": "Validar email (anti-placeholders) y montar HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI · gpt-4.1-mini (copy)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "IA · Redactar email del paso",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter · Gemini Flash (fallback copy)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "IA · Redactar email del paso",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Parser · Asunto + cuerpo": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "IA · Redactar email del paso",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar email (anti-placeholders) y montar HTML": {
+      "main": [
+        [
+          {
+            "node": "Gmail · Enviar email de seguimiento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · Enviar email de seguimiento": {
+      "main": [
+        [
+          {
+            "node": "Notion · Registrar paso enviado en el lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Registrar paso enviado en el lead": {
+      "main": [
+        [
+          {
+            "node": "Notion · Historial · Email enviado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion · Historial · Email enviado": {
+      "main": [
+        [
+          {
+            "node": "Avanzar al siguiente paso",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avanzar al siguiente paso": {
+      "main": [
+        [
+          {
+            "node": "Motor de secuencia · ¿Siguiente paso?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "shbhFT3yyujqB5ck",
+    "timezone": "Europe/Madrid",
+    "saveExecutionProgress": true,
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "rutalogic-entregable3"
+  },
+  "tags": []
+}

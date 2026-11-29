@@ -1,0 +1,239 @@
+{
+  "name": "RutaLogic · Error Workflow · Entregable3_M4_AmancioCasares",
+  "nodes": [
+    {
+      "id": "2afec0b1-aa19-4e92-9b14-64fef53798ea",
+      "name": "Error Trigger · Fallo en el workflow principal",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "98fee0ba-c1a4-4794-aa56-4c97a5a5a9df",
+      "name": "Formatear alerta y enmascarar PII",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Formatea la alerta del Error Workflow y enmascara cualquier dato personal (emails, teléfonos)\nconst d = $input.first().json;\nconst exec = d.execution || {};\nconst wf = d.workflow || {};\nconst trig = d.trigger || {};\nconst err = exec.error || trig.error || {};\nconst mask = (s) => String(s || '')\n  .replace(/([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*@([A-Za-z0-9.-]+\\.[A-Za-z]{2,})/g, '$1***@$2')\n  .replace(/(\\+?\\d[\\d\\s]{6,}\\d)/g, (m) => m.slice(0, 3) + '****' + m.slice(-2));\nconst esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst message = mask(err.message || 'Error sin mensaje');\nconst node = exec.lastNodeExecuted || (err.node && err.node.name) || 'Desconocido';\nconst isTriggerError = !exec.id;\nconst critical = /gmail|notion|form|telegram/i.test(node) || isTriggerError;\nconst severity = critical ? 'Crítico' : 'Aviso';\nconst emails = String(err.message || '').match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}/g) || [];\nconst leadMasked = emails.length ? mask(emails[0]) : '—';\nconst now = new Date().toISOString();\nconst html = [\n  (critical ? '🔴' : '🟠') + ' <b>RutaLogic · Error en automatización</b>',\n  '',\n  '<b>Workflow:</b> ' + esc(wf.name || '—'),\n  '<b>Nodo:</b> ' + esc(node),\n  '<b>Severidad:</b> ' + severity,\n  '<b>Mensaje:</b> <code>' + esc(message.slice(0, 600)) + '</code>',\n  '<b>Lead:</b> ' + esc(leadMasked),\n  '<b>Modo:</b> ' + esc(exec.mode || (isTriggerError ? 'trigger' : '—')),\n  exec.url ? '<a href=\"' + exec.url + '\">Abrir ejecución #' + exec.id + '</a>' : '',\n].filter((l) => l !== null).join('\\n');\nreturn [{ json: {\n  titulo: '[' + severity + '] ' + node + ' · ' + (wf.name || 'workflow'),\n  workflow: wf.name || '—',\n  workflowId: wf.id || '',\n  nodo: node,\n  mensaje: message.slice(0, 1900),\n  severidad: severity,\n  executionId: String(exec.id || ''),\n  executionUrl: exec.url || '',\n  leadMasked,\n  fecha: now,\n  telegramHtml: html,\n  emailHtml: html.replace(/\\n/g, '<br>'),\n} }];\n"
+      }
+    },
+    {
+      "id": "e435e42c-85f5-464d-84d7-9c1eeee7d2ef",
+      "name": "Telegram · Alertar al equipo (Gangsta)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        560,
+        200
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "677368085",
+        "text": "={{ $json.telegramHtml }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML",
+          "disable_web_page_preview": true
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueErrorOutput",
+      "webhookId": "72220c57-fbdc-4eaf-8cc1-481ebcfe3caf",
+      "credentials": {
+        "telegramApi": {
+          "id": "AuwFnzuRTMX3jpdw",
+          "name": "Gangsta"
+        }
+      }
+    },
+    {
+      "id": "500f97bd-627c-45a0-9bf3-a8b8374f9c67",
+      "name": "Gmail · Respaldo si Telegram falla",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        860,
+        120
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "amanciocasares2@gmail.com",
+        "subject": "={{ $('Formatear alerta y enmascarar PII').item.json.titulo }}",
+        "emailType": "html",
+        "message": "={{ $('Formatear alerta y enmascarar PII').item.json.emailHtml }}",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "RutaLogic · Alertas"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "webhookId": "b25ad813-54bb-40c5-94f6-4863d8c8bdaf",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "wOMJqxoZWLUQZgNR",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "id": "53b14ca1-b5a6-443f-85f5-6c23c9b2f84f",
+      "name": "Notion · Registrar en tabla Errores",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 3,
+      "position": [
+        560,
+        420
+      ],
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "dataSourceId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "42766b34-2402-810f-aa0c-000b8a27e331",
+          "cachedResultName": "Errores"
+        },
+        "title": "={{ $json.titulo }}",
+        "propertiesUi": {
+          "propertyValues": [
+            {
+              "key": "Workflow|rich_text",
+              "textContent": "={{ $json.workflow }}"
+            },
+            {
+              "key": "Nodo|rich_text",
+              "textContent": "={{ $json.nodo }}"
+            },
+            {
+              "key": "Mensaje|rich_text",
+              "textContent": "={{ $json.mensaje }}"
+            },
+            {
+              "key": "Execution URL|url",
+              "urlValue": "={{ $json.executionUrl }}",
+              "ignoreIfEmpty": true
+            },
+            {
+              "key": "Execution ID|rich_text",
+              "textContent": "={{ $json.executionId }}"
+            },
+            {
+              "key": "Lead (enmascarado)|rich_text",
+              "textContent": "={{ $json.leadMasked }}"
+            },
+            {
+              "key": "Severidad|select",
+              "selectValue": "={{ $json.severidad }}"
+            },
+            {
+              "key": "Fecha|date",
+              "includeTime": true,
+              "date": "={{ $json.fecha }}"
+            },
+            {
+              "key": "Resuelto|checkbox",
+              "checkboxValue": false
+            }
+          ]
+        },
+        "options": {
+          "icon": "🚨"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput",
+      "credentials": {
+        "notionApi": {
+          "id": "b26FOgKJE4wRuAF9",
+          "name": "Notion account"
+        }
+      }
+    },
+    {
+      "id": "2e0fc118-a2ca-4290-8a36-1633d57299d3",
+      "name": "Sticky Note cd59c0a5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -32,
+        32
+      ],
+      "parameters": {
+        "content": "## 🚨 Error Workflow · RutaLogic\nSe dispara automáticamente cuando el workflow principal falla en producción (Settings → Error Workflow).\n\n1. **Formatea** el error y **enmascara PII** (emails y teléfonos) para cumplir RGPD.\n2. **Telegram (Gangsta)** avisa al equipo al instante, 3 reintentos.\n3. Si Telegram falla, **Gmail** hace de canal de respaldo.\n4. Todo queda **registrado en Notion › Errores** para su seguimiento.",
+        "color": 3,
+        "width": 1024,
+        "height": 528
+      }
+    }
+  ],
+  "connections": {
+    "Error Trigger · Fallo en el workflow principal": {
+      "main": [
+        [
+          {
+            "node": "Formatear alerta y enmascarar PII",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formatear alerta y enmascarar PII": {
+      "main": [
+        [
+          {
+            "node": "Telegram · Alertar al equipo (Gangsta)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Notion · Registrar en tabla Errores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram · Alertar al equipo (Gangsta)": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Gmail · Respaldo si Telegram falla",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/Madrid",
+    "saveManualExecutions": true
+  },
+  "pinData": {},
+  "active": false,
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "instanceId": "rutalogic-entregable3"
+  },
+  "tags": []
+}
