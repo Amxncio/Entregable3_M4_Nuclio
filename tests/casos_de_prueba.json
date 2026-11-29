@@ -1,0 +1,56 @@
+{
+  "descripcion": "Payloads del formulario usados para probar cada rama del workflow. Los emails apuntan a buzones propios del alumno (alias con +) para no escribir nunca a terceros.",
+  "casos": [
+    {
+      "id": "T1-hot",
+      "esperado": "Score >= 75 → Hot: ficha en Notion, alerta Telegram con botones, email 1 en el acto",
+      "formData": {
+        "nombre": "laura", "apellidos": "méndez garcía", "email": "AMANCIOCASARES2+laura@gmail.com",
+        "telefono": "+34 600 111 222", "empresa": "Distribuciones del Norte", "web": "www.seur.com",
+        "cargo": "Operaciones / Logística", "flota": "50-199", "sector": "Alimentación",
+        "herramienta": "Excel / papel", "plazo": "Menos de 1 mes", "presupuesto": "Más de 2.000 €/mes",
+        "problema": "Tardamos 3 horas cada mañana en cuadrar las rutas en Excel y los camiones vuelven medio vacíos",
+        "rgpd": ["Acepto la política de privacidad y recibir comunicaciones comerciales de RutaLogic"]
+      }
+    },
+    {
+      "id": "T2-warm",
+      "esperado": "Warm: secuencia de 4 pasos, sin alerta Telegram",
+      "formData": {
+        "nombre": "javier", "apellidos": "ortiz", "email": "amanciocasares2+javier@gmail.com",
+        "empresa": "Bebidas Ortiz", "web": "www.mahou-sanmiguel.com",
+        "cargo": "Jefe de tráfico", "flota": "10-49", "sector": "Bebidas",
+        "herramienta": "Software propio", "plazo": "3-6 meses", "presupuesto": "500-2.000 €/mes",
+        "problema": "Nuestro programa es antiguo y no optimiza nada",
+        "rgpd": ["Acepto la política de privacidad y recibir comunicaciones comerciales de RutaLogic"]
+      }
+    },
+    {
+      "id": "T3-cold",
+      "esperado": "Cold: secuencia educativa de 3 pasos",
+      "formData": {
+        "nombre": "marta", "apellidos": "ruiz", "email": "amanciocasares2+marta@gmail.com",
+        "empresa": "Estudiante", "web": "www.ejemplo-que-no-existe-rutalogic.es",
+        "cargo": "Otro", "flota": "1-9", "sector": "Otro",
+        "herramienta": "Ninguna", "plazo": "Solo explorando",
+        "problema": "Solo estoy mirando opciones",
+        "rgpd": ["Acepto la política de privacidad y recibir comunicaciones comerciales de RutaLogic"]
+      }
+    },
+    {
+      "id": "T4-duplicado",
+      "esperado": "Mismo email que T1 con mayúsculas/espacios: actualiza la ficha (Nº envíos = 2), no crea otra ni reinicia la secuencia",
+      "formData": { "nota": "Reenviar T1 cambiando el email a '  Amanciocasares2+LAURA@gmail.com '" }
+    },
+    {
+      "id": "T5-desechable",
+      "esperado": "Descartado en la validación (no llega a Notion)",
+      "formData": { "nota": "T1 con email 'test@mailinator.com'" }
+    },
+    {
+      "id": "T6-fallo-forzado",
+      "esperado": "CONFIG.FORCE_ERROR = true → Error Workflow: Telegram + fila en Notion › Errores con PII enmascarada",
+      "formData": { "nota": "Cualquier caso válido con FORCE_ERROR activado (ejecución de producción)" }
+    }
+  ]
+}

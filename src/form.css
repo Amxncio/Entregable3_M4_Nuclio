@@ -1,0 +1,16 @@
+:root {
+  --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --color-background: #F4F1EA;
+  --color-card-bg: #FFFFFF;
+  --color-header: #0E2A47;
+  --color-label: #1B2433;
+  --color-input-border: #CBD5E1;
+  --color-focus-border: #FF6A3D;
+  --color-submit-btn-bg: #FF6A3D;
+  --color-submit-btn-text: #FFFFFF;
+  --border-radius-card: 16px;
+  --border-radius-input: 8px;
+}
+.card { box-shadow: 0 12px 32px rgba(14, 42, 71, 0.10); border-top: 6px solid #FF6A3D; }
+h1 { letter-spacing: -0.5px; }
+button[type="submit"]:hover { filter: brightness(0.95); }
