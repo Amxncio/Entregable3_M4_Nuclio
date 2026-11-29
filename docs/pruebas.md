@@ -19,4 +19,5 @@ Todas se han ejecutado contra la instancia real: n8n self-hosted, Notion, OpenAI
 ## Fallos encontrados en las pruebas y corregidos
 1. **Respuestas solo en HTML.** El texto llegaba vacío a la IA. Ahora se extrae del HTML, cortando la cita (v1.1).
 2. **Teléfono opcional vacío.** Notion rechazaba la propiedad. Ahora se guarda «No indicado» (v1.2).
+4. **El formulario público no arrancaba** («Workflow could not be started»). n8n no permite un Form Trigger en un workflow que contenga nodos *Respond to Webhook*, y las pruebas por API se saltaban esa validación. Ahora el webhook de enlaces responde con el HTML del último nodo (v1.4).
 3. **Anclaje del scoring.** La IA copiaba el score de reglas. Ya no lo recibe y su valoración es independiente (v1.3).

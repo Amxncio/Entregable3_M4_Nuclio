@@ -224,8 +224,8 @@
       "type": "n8n-nodes-base.formTrigger",
       "typeVersion": 2.6,
       "position": [
-        0,
-        400
+        -208,
+        560
       ],
       "webhookId": "0e96e9a5-e7a7-4eb7-b7f1-b262d8379572"
     },
@@ -368,11 +368,15 @@
     },
     {
       "parameters": {
-        "path": "rutalogic-enlaces",
-        "responseMode": "responseNode",
+        "httpMethod": "GET",
         "options": {
-          "ignoreBots": true
-        }
+          "ignoreBots": true,
+          "responseContentType": "text/html; charset=utf-8",
+          "responsePropertyName": "html"
+        },
+        "path": "rutalogic-enlaces",
+        "responseData": "firstEntryJson",
+        "responseMode": "lastNode"
       },
       "id": "ca9ddacd-a2e9-41d6-84f8-c03f7f3f159b",
       "name": "Webhook · Enlaces del email (demo / baja)",
@@ -1746,56 +1750,6 @@
     },
     {
       "parameters": {
-        "respondWith": "text",
-        "responseBody": "={{ $('Preparar acción del enlace').item.json.html }}",
-        "options": {
-          "responseCode": 200,
-          "responseHeaders": {
-            "entries": [
-              {
-                "name": "Content-Type",
-                "value": "text/html; charset=utf-8"
-              }
-            ]
-          }
-        }
-      },
-      "id": "f5f3304d-1c5a-424f-a60b-e4da4c1a51c1",
-      "name": "Responder · Página de confirmación",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        2576,
-        2304
-      ]
-    },
-    {
-      "parameters": {
-        "respondWith": "text",
-        "responseBody": "<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><title>RutaLogic</title></head><body style=\"font-family:Helvetica,Arial,sans-serif;background:#F4F1EA;color:#1B2433;text-align:center;padding:80px 16px\"><h1>Enlace no válido o caducado</h1><p>Si necesitas ayuda, responde a cualquiera de nuestros emails.</p></body></html>",
-        "options": {
-          "responseCode": 403,
-          "responseHeaders": {
-            "entries": [
-              {
-                "name": "Content-Type",
-                "value": "text/html; charset=utf-8"
-              }
-            ]
-          }
-        }
-      },
-      "id": "5faea761-18ac-41b8-91ba-59b74ea2390c",
-      "name": "Responder · Enlace no válido (403)",
-      "type": "n8n-nodes-base.respondToWebhook",
-      "typeVersion": 1.5,
-      "position": [
-        1616,
-        2560
-      ]
-    },
-    {
-      "parameters": {
         "resource": "databasePage",
         "operation": "getAll",
         "dataSourceId": {
@@ -2850,15 +2804,15 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -208,
-        80
+        -368,
+        176
       ]
     },
     {
       "parameters": {
         "content": "## ⚙️ CONFIG + Router\nToda la configuración en un único nodo: **DEMO_MODE**, umbrales Hot/Warm, chat de Telegram, firma, URL de enlaces y **FORCE_ERROR** (simulacro de caída para probar el Error Workflow).\n\nEl **Router** detecta qué ha llegado y lo manda a su carril.",
-        "height": 288,
-        "width": 400,
+        "height": 576,
+        "width": 624,
         "color": 7
       },
       "id": "c75ab8ee-2d4e-4160-95cf-96699fda7840",
@@ -2866,8 +2820,8 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        256,
-        1232
+        160,
+        1072
       ]
     },
     {
@@ -2953,15 +2907,15 @@
     {
       "parameters": {
         "content": "## ⑥ Human-in-the-loop · botones de Telegram\nEl comercial decide desde el móvil:\n**📞 Lo llamo yo** → se asigna y para la secuencia.\n**📅 Enviar agenda** → asigna y envía al lead un email con el enlace de reserva.\n**🗑 Descartar** → marca el lead como descartado.\nTodo queda registrado en el historial de Notion.",
-        "height": 304,
-        "width": 1840
+        "height": 400,
+        "width": 1904
       },
       "id": "e69ade4e-f61c-4008-8c0f-0f2c08066783",
       "name": "Sticky Note b35a53e8",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        864,
+        848,
         1616
       ]
     },
@@ -2980,6 +2934,56 @@
         864,
         2208
       ]
+    },
+    {
+      "id": "5b61a3c2-d5bf-4b06-b2b3-175dbc5f28b5",
+      "name": "Página de confirmación (respuesta del enlace)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2560,
+        3000
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pg-ok",
+              "name": "html",
+              "type": "string",
+              "value": "={{ $('Preparar acción del enlace').item.json.html }}"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "mode": "manual",
+        "options": {}
+      }
+    },
+    {
+      "id": "840371e6-51fe-40b7-a026-98732b0d89f6",
+      "name": "Página de enlace no válido",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1600,
+        3260
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "pg-ko",
+              "name": "html",
+              "type": "string",
+              "value": "<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>RutaLogic</title></head><body style=\"margin:0;background:#F4F1EA;font-family:Helvetica,Arial,sans-serif;color:#1B2433\"><div style=\"max-width:520px;margin:64px auto;background:#fff;border-radius:16px;overflow:hidden\"><div style=\"background:#0E2A47;padding:22px 28px;font-size:22px;font-weight:700;color:#fff\">Ruta<span style=\"color:#FF6A3D\">Logic</span></div><div style=\"padding:32px 28px\"><h1 style=\"margin:0 0 12px;font-size:24px\">Enlace no válido o caducado</h1><p style=\"margin:0;font-size:16px;line-height:1.6;color:#3A4A5E\">Si necesitas ayuda, responde a cualquiera de nuestros emails.</p></div></div></body></html>"
+            }
+          ]
+        },
+        "includeOtherFields": false,
+        "mode": "manual",
+        "options": {}
+      }
     }
   ],
   "connections": {
@@ -3483,7 +3487,7 @@
         ],
         [
           {
-            "node": "Responder · Enlace no válido (403)",
+            "node": "Página de enlace no válido",
             "type": "main",
             "index": 0
           }
@@ -3517,17 +3521,6 @@
         [
           {
             "node": "Telegram · Avisar del clic",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Telegram · Avisar del clic": {
-      "main": [
-        [
-          {
-            "node": "Responder · Página de confirmación",
             "type": "main",
             "index": 0
           }
@@ -3845,6 +3838,17 @@
         [
           {
             "node": "Motor de secuencia · ¿Siguiente paso?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram · Avisar del clic": {
+      "main": [
+        [
+          {
+            "node": "Página de confirmación (respuesta del enlace)",
             "type": "main",
             "index": 0
           }
