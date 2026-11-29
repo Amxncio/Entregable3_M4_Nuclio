@@ -14,7 +14,7 @@ Todas se han ejecutado contra la instancia real: n8n self-hosted, Notion, OpenAI
 | T8 | Enlaces del email | #3267 · #3268 · #3280 | ✅ Token manipulado → 403. «Reservar demo» → «Respondido · Interesado en reunión». «Darme de baja» → «Baja». |
 | T9 | **Error Workflow** (fallo real de Gmail) | #3269 · #3270 → #3271 · #3272 | ✅ Se dispara en producción, avisa por Telegram y registra la fila en Notion › Errores con el enlace a la ejecución. |
 | T10 | Scoring con la IA independiente (Ana) | #3289 | ✅ Reglas 46 · IA 65 → final 54 (Warm), con razones explicadas. Teléfono vacío guardado como «No indicado». |
-| T11 | Botones de Telegram | — | ⏳ Hay que pulsar un botón en Telegram (no se puede simular desde fuera). |
+| T11 | Botón «📅 Enviar agenda» en Telegram (Lucía) | #3292 | ✅ Responde al pulsar y confirma en el chat. Notion: «Asignada a comercial», Owner «Amancio Casares» e interacción «Acción comercial». Email con el enlace de reserva enviado al lead. |
 
 ## Fallos encontrados en las pruebas y corregidos
 1. **Respuestas solo en HTML.** El texto llegaba vacío a la IA. Ahora se extrae del HTML, cortando la cita (v1.1).
