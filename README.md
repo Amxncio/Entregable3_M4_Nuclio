@@ -12,13 +12,15 @@ Workflow de n8n que automatiza el ciclo comercial inicial de **RutaLogic**, un S
 
 🌐 **Web de RutaLogic:** https://rutalogic.vercel.app — landing con un hero WebGL «Ink Dissolve» (adaptado de la plantilla Solvent de Kolpu Sites): al arrastrar, la tinta disuelve el wordmark y descubre el mapa de rutas optimizadas. Su botón «Solicita tu demo» abre el formulario de n8n, que es la entrada del workflow.
 
+🎬 **Vídeo (Loom):** https://www.loom.com/share/68ad829c4ff74e1fbc2b2253628d5026
+
 ## Entregables
 
 | Archivo | Qué es |
 |---|---|
 | [`workflows/Entregable3_M4_AmancioCasares_Workflow.json`](workflows/Entregable3_M4_AmancioCasares_Workflow.json) | Workflow principal (89 nodos, 4 disparadores) |
 | [`workflows/Entregable3_M4_AmancioCasares_ErrorWorkflow.json`](workflows/Entregable3_M4_AmancioCasares_ErrorWorkflow.json) | Error Workflow, enlazado en *Settings → Error Workflow* |
-| [`Entregable3_M4_AmancioCasares_Video.doc`](Entregable3_M4_AmancioCasares_Video.doc) | Documento con el enlace al vídeo de Loom |
+| [`Entregable3_M4_AmancioCasares_Video.doc`](Entregable3_M4_AmancioCasares_Video.doc) | Documento con el enlace al vídeo: https://www.loom.com/share/68ad829c4ff74e1fbc2b2253628d5026 |
 | Dossier PDF (Claude Design) | PDF explicativo opcional: identidad de marca, arquitectura, scoring, CRM y pruebas |
 
 ## Arquitectura
