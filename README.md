@@ -10,6 +10,8 @@ Workflow de n8n que automatiza el ciclo comercial inicial de **RutaLogic**, un S
 3. Lanza una **secuencia de follow-up personalizada** según su segmento.
 4. Mantiene el **CRM de Notion** al día y **sin duplicados**.
 
+🌐 **Web de RutaLogic:** https://rutalogic.vercel.app — landing con un hero WebGL «Ink Dissolve» (adaptado de la plantilla Solvent de Kolpu Sites): al arrastrar, la tinta disuelve el wordmark y descubre el mapa de rutas optimizadas. Su botón «Solicita tu demo» abre el formulario de n8n, que es la entrada del workflow.
+
 ## Entregables
 
 | Archivo | Qué es |
