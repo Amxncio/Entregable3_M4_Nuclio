@@ -28,6 +28,6 @@ const datos = [
   'Plazo de implantación: ' + l.plazo + ' · Presupuesto: ' + l.presupuesto,
   'Problema contado por el lead: ' + l.problema,
   'WEB (' + (l.web || 'sin web') + '): ' + (l.web_accesible ? [l.web_titulo, l.web_descripcion, l.web_h1, l.web_texto.slice(0, 1800)].filter(Boolean).join(' | ') : 'no se pudo leer'),
-  'SCORE POR REGLAS: ' + total + '/100 (' + texto + ') → segmento por reglas: ' + seg,
 ].join('\n');
+// Nota: el score por reglas NO se pasa a la IA para que su valoración sea independiente (evita el sesgo de anclaje).
 return { json: { ...l, score_reglas: total, segmento_reglas: seg, desglose_score: texto, prompt_scoring: datos } };

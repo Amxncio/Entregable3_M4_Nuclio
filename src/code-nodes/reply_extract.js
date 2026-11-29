@@ -10,6 +10,12 @@ const esRe = /^\s*(re|rv|fwd?)\s*:/i.test(String(m.subject || ''));
 let remitente = addr(m.from);
 if (propio) remitente = esRe ? addr(m.to) : 'ignorar@rutalogic.invalid';
 let texto = String(m.text || '').replace(/\r/g, '');
+// Algunas respuestas solo traen HTML: se toma la parte anterior a la cita y se limpia
+if (!texto.trim() && m.html) {
+  const h = String(m.html).split(/<div class="gmail_extra"|<div class="gmail_quote"|<blockquote/i)[0];
+  texto = h.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div)>/gi, '\n').replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+}
 const cortes = [/\n>.*/s, /\nEl .{5,160}escribi[oó]:.*/s, /\nOn .{5,160}wrote:.*/s, /\n-{2,}\s*Mensaje original.*/si, /\nDe: .*/s];
 for (const re of cortes) texto = texto.replace(re, '');
 return { json: {
