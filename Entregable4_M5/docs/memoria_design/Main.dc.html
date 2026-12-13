@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Memoria Entregable 4 M5</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#ffffff}
+a{color:#b8400f}a:hover{color:#8a2f0a}
+h2{font-size:24px;line-height:1.15;margin:40px 0 12px;font-weight:800;text-wrap:balance}
+p,li{text-wrap:pretty}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;font-size:13px;line-height:1.45;margin:8px 0 4px}
+.t th,.t td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid #d6d0c8}
+.t thead th{background:#141414;color:#ffffff;font-weight:700;border-bottom:0}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:2px solid #141414}
+</style>
+</helmet>
+<div style="width: 794px; box-sizing: border-box; padding: 72px; font-family: Archivo, system-ui, sans-serif; color: #141414; font-size: 15px; line-height: 1.55">
+
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 3px solid #141414">
+<div style="font-weight: 900; font-size: 26px; letter-spacing: 2px">FORJA<span style="color: #e2531c">.</span></div>
+<div style="font-size: 13px; color: #555; text-align: right">Máster en Automation &amp; AI · Nuclio Digital School<br>Módulo 5 · Docente: Francisco Javier Méndez</div>
+</div>
+
+<h1 style="font-size: 40px; line-height: 1.05; font-weight: 900; margin: 32px 0 14px; text-wrap: balance">Soporte automatizado con IA para FORJA Fitness Club</h1>
+<p style="margin: 0 0 20px; font-size: 17px; color: #333">Memoria del Entregable 4 · Automatización en Atención al Cliente</p>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 26px">
+<div style="background: #f3f1ec; padding: 12px 14px"><div style="font-size: 12px; color: #555">Alumno</div><div style="font-weight: 700">Amancio Casares</div></div>
+<div style="background: #f3f1ec; padding: 12px 14px"><div style="font-size: 12px; color: #555">Fecha</div><div style="font-weight: 700">13 de diciembre de 2026</div></div>
+<div style="background: #f3f1ec; padding: 12px 14px"><div style="font-size: 12px; color: #555">Entrega</div><div style="font-weight: 700">Vídeo ≤ 10 min + esta memoria</div></div>
+</div>
+
+<div style="background: #141414; color: #ffffff; padding: 22px 24px">
+<div style="font-weight: 800; font-size: 18px; margin-bottom: 6px">En una frase</div>
+<p style="margin: 0">Un sistema en n8n que recibe consultas de socios por <strong style="color: #ff7a45">web, formulario y email</strong>, las clasifica con IA, responde solo las preguntas frecuentes, asigna el resto al agente especialista con menos carga y escala los casos críticos a la supervisora. Cada ticket queda registrado en Google Sheets y en un CRM en Notion.</p>
+</div>
+
+<h2>El negocio y el problema</h2>
+<p style="margin: 0 0 10px">FORJA Fitness Club es una cadena de gimnasios ficticia con tres planes (Básico 29,90 €, Plus 39,90 € y Premium 54,90 €). Las consultas de los socios llegan por varios canales y mezclan dudas repetidas (horarios, reservas, bajas) con incidencias que necesitan a una persona: errores de la app, cobros o lesiones en el centro.</p>
+<p style="margin: 0">El objetivo es que el socio reciba respuesta inmediata cuando la duda es estándar, y que cuando no lo es el caso llegue a la persona adecuada, con su contexto, y sin perderse por el camino.</p>
+
+<h2>Cómo funciona</h2>
+<div style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px">
+<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 34px; height: 34px; background: #e2531c; color: #141414; font-weight: 900; display: flex; align-items: center; justify-content: center">1</div><div><strong>Entrada multicanal.</strong> Webhook POST (chat o web), formulario público de n8n y Gmail. Cada canal se traduce a un único esquema de ticket; los parámetros (supervisora, umbrales, firma) viven en un nodo CONFIG.</div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 34px; height: 34px; background: #e2531c; color: #141414; font-weight: 900; display: flex; align-items: center; justify-content: center">2</div><div><strong>Validación sin romper.</strong> Email, longitud del mensaje y anti-bucle. Un ticket incorrecto recibe un 400 y se registra como «Rechazado».</div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 34px; height: 34px; background: #e2531c; color: #141414; font-weight: 900; display: flex; align-items: center; justify-content: center">3</div><div><strong>Clasificación con IA.</strong> gpt-4.1-mini (temperatura 0) con salida JSON validada: categoría, prioridad, complejidad, sentimiento, riesgos, FAQ aplicable y confianza. Gemini 2.5 Flash como respaldo y reglas por palabras clave si la IA falla.</div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 34px; height: 34px; background: #e2531c; color: #141414; font-weight: 900; display: flex; align-items: center; justify-content: center">4</div><div><strong>Decisión de ruta.</strong> La IA propone y las reglas de negocio deciden: FAQ, agente o supervisora.</div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 34px; height: 34px; background: #e2531c; color: #141414; font-weight: 900; display: flex; align-items: center; justify-content: center">5</div><div><strong>Acción.</strong> Respuesta FAQ personalizada por email, asignación al agente con aviso por Telegram, o escalado con Telegram e informe por email a la supervisora. El socio recibe siempre un acuse con su número de ticket y el plazo de respuesta.</div></div>
+<div style="display: flex; gap: 14px; align-items: flex-start"><div style="flex: none; width: 34px; height: 34px; background: #e2531c; color: #141414; font-weight: 900; display: flex; align-items: center; justify-content: center">6</div><div><strong>Registro.</strong> Todas las rutas terminan en el mismo esquema: una fila en Google Sheets y una ficha en Notion. Los errores no controlados avisan por Telegram desde un Error Workflow.</div></div>
+</div>
+
+<h2>Las tres decisiones clave</h2>
+<p style="margin: 0 0 8px"><strong>¿Se responde sola?</strong> Solo si la IA identifica una FAQ del catálogo, la complejidad es ≤ 4, la confianza ≥ 0,6 y no hace falta revisar la cuenta del socio. La IA personaliza el texto oficial; si inventa cifras o deja huecos, se envía la plantilla tal cual.</p>
+<p style="margin: 0 0 8px"><strong>¿A quién se asigna?</strong> Al agente activo con la especialidad de la categoría y la menor carga relativa (tickets abiertos ÷ capacidad), contada en tiempo real desde la hoja de tickets. En casos críticos se prefiere un perfil senior; si todos están al límite, se escala.</p>
+<p style="margin: 0"><strong>¿Cuándo se escala?</strong> Prioridad crítica; riesgo legal, de salud, seguridad, acoso o datos personales; cobro indebido con el socio molesto; socio Premium con prioridad alta; complejidad ≥ 9; o palabras como «denuncia», «abogado» o «lesión», aunque la IA no las marque.</p>
+
+<h2>Qué cambiamos del flujo de clase</h2>
+<p style="margin: 0 0 6px">El flujo base (22 nodos) tenía 14 puntos débiles; estos son los que más afectaban al resultado.</p>
+<table class="t">
+<thead><tr><th scope="col" style="width: 40%">Flujo de clase</th><th scope="col" style="width: 60%">Nuestra versión</th></tr></thead>
+<tbody>
+<tr><td>Un solo canal (webhook)</td><td>Webhook + formulario público + Gmail en un esquema común</td></tr>
+<tr><td>La normalización lanza un error si faltan campos</td><td>Validación sin excepciones: respuesta 400 y ticket «Rechazado»</td></tr>
+<tr><td>La carga del agente nunca se actualiza: todo va al primero</td><td>Carga real contada desde los tickets abiertos</td></tr>
+<tr><td>FAQ por coincidencia exacta de la primera palabra clave</td><td>La IA recibe el catálogo completo y elige por significado</td></tr>
+<tr><td>Email de respuesta a una dirección fija</td><td>Respuesta al socio real, en el mismo hilo si escribió por email</td></tr>
+<tr><td>Temperatura 2 en el redactor</td><td>Temperatura 0,3 y validación de cifras contra la FAQ</td></tr>
+<tr><td>Escalado solo con prioridad crítica</td><td>Reglas de riesgo, socio Premium y red de seguridad por palabras clave</td></tr>
+<tr><td>Sin acuse al cliente ni Error Workflow ni CRM</td><td>Acuse con SLA, reintentos, Error Workflow y CRM en Notion</td></tr>
+</tbody>
+</table>
+
+<h2>Cobertura de la rúbrica</h2>
+<table class="t">
+<thead><tr><th scope="col" style="width: 34%">Criterio</th><th scope="col" style="width: 10%">Pts</th><th scope="col" style="width: 56%">Dónde se ve</th></tr></thead>
+<tbody>
+<tr><td>Recepción multicanal</td><td>2</td><td>3 disparadores → «Canal · …» → CONFIG</td></tr>
+<tr><td>Clasificación con IA</td><td>2,5</td><td>«IA · Clasificar ticket» + esquema JSON + modelo de respaldo</td></tr>
+<tr><td>Respuestas FAQ</td><td>1,5</td><td>Hoja FAQ (13 registros) → redacción → validación → Gmail</td></tr>
+<tr><td>Asignación inteligente</td><td>1</td><td>Hoja Agentes + carga real → «Asignar agente»</td></tr>
+<tr><td>Escalado automático</td><td>1</td><td>«Decidir ruta y escalado» → rama supervisora</td></tr>
+<tr><td>Notificaciones</td><td>1,5</td><td>Telegram a agente y supervisora, emails de acuse e informe</td></tr>
+<tr><td>Trazabilidad</td><td>1</td><td>Hoja Tickets con estado, ruta, agente, motivo y execution_id</td></tr>
+<tr><td>Manejo de errores</td><td>0,5</td><td>Validación, reintentos, fallback de IA, Error Workflow</td></tr>
+<tr><td>Mejora: CRM real</td><td>—</td><td>Base de datos «Tickets» en Notion</td></tr>
+</tbody>
+</table>
+
+<h2>Pruebas realizadas</h2>
+<table class="t">
+<thead><tr><th scope="col" style="width: 24%">Caso</th><th scope="col" style="width: 36%">Clasificación</th><th scope="col" style="width: 40%">Resultado</th></tr></thead>
+<tbody>
+<tr><td><strong>FAQ</strong> · «¿A qué hora abrís los domingos?»</td><td>Instalaciones · baja · 1/10 · FAQ F03 · confianza 0,95</td><td>Respuesta personalizada y registro como «Resuelto · FAQ»</td></tr>
+<tr><td><strong>Complejo</strong> · error al reservar en la app</td><td>Reservas y app · media · 5/10 · negativo</td><td>Asignado a Irene (2/6) en lugar de Marcos (5/5); Telegram al agente</td></tr>
+<tr><td><strong>Crítico</strong> · lesión por máquina y amenaza de abogado</td><td>Entrenamiento y salud · crítica · 9/10 · legal y salud</td><td>Escalado; Telegram a la supervisora con Javier (senior) de apoyo</td></tr>
+<tr><td><strong>Mal formado</strong> · email no válido y «hola»</td><td>No llega a la IA</td><td>HTTP 400 y registro como «Rechazado»</td></tr>
+</tbody>
+</table>
+<p style="margin: 6px 0 0; font-size: 13px; color: #555">Las pruebas sirvieron para ajustar dos reglas: escalar por «cliente muy enfadado» solo con riesgo de baja o reputación, y preferir un senior solo en casos críticos.</p>
+
+<h2>Enlaces</h2>
+<table class="t">
+<thead><tr><th scope="col" style="width: 32%">Recurso</th><th scope="col" style="width: 68%">Dirección</th></tr></thead>
+<tbody>
+<tr><td>Web del gimnasio</td><td><a href="https://forja-fitness-club-iota.vercel.app">forja-fitness-club-iota.vercel.app</a></td></tr>
+<tr><td>Formulario de atención al socio</td><td><a href="https://n8n.amanciocasares.tech/form/forja-soporte-form">n8n.amanciocasares.tech/form/forja-soporte-form</a></td></tr>
+<tr><td>Webhook Chat/Web (POST)</td><td>n8n.amanciocasares.tech/webhook/forja-soporte</td></tr>
+<tr><td>Email de entrada</td><td>amanciocasares2+forja@gmail.com</td></tr>
+<tr><td>Código y documentación</td><td>Repositorio Amxncio/Entregable3_M4_Nuclio, carpeta Entregable4_M5</td></tr>
+</tbody>
+</table>
+
+<h2>Mejoras futuras</h2>
+<p style="margin: 0">Botones en Telegram para que el agente acepte o cierre el ticket, recordatorios cuando un SLA está a punto de vencer, un panel con tiempos de respuesta y porcentaje de consultas resueltas por FAQ, y sincronizar el estado entre Notion y la hoja.</p>
+
+<div style="margin-top: 40px; padding-top: 12px; border-top: 1px solid #d6d0c8; font-size: 12px; color: #555">FORJA Fitness Club es un negocio ficticio creado para este proyecto académico. Amancio Casares · Entregable 4 · M5.</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":3400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
