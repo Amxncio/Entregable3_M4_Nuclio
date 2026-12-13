@@ -12,6 +12,8 @@ Partimos del flujo de la clase práctica y lo rehicimos. Los 14 fallos detectado
 
 | Recurso | Enlace |
 |---|---|
+| **Vídeo de la entrega** | https://www.loom.com/share/6bb468fae0e44c49814ebe5285efd401 |
+| Memoria (Claude Design, exportable a PDF) | https://claude.ai/artifact/NpRVprL4uCw9y47z6fCa8u |
 | Workflow principal (n8n) | https://n8n.amanciocasares.tech/workflow/62uyZNk23T66O47Q |
 | Error Workflow (n8n) | https://n8n.amanciocasares.tech/workflow/tVJ8IuKLiLSzfnQm |
 | Web del gimnasio (Vercel) | https://forja-fitness-club-iota.vercel.app (código en `web/index.html`) |
@@ -32,7 +34,7 @@ Partimos del flujo de la clase práctica y lo rehicimos. Los 14 fallos detectado
 | Escalado automático | 1 | Prioridad crítica, riesgo legal, de salud, seguridad, acoso o datos, cobro indebido con cliente molesto, socio Premium con prioridad alta, complejidad ≥ 9, y una red de seguridad por palabras clave |
 | Notificaciones | 1,5 | Telegram al agente (con la carga del equipo) y al supervisor. Email de informe al supervisor y acuse con número de ticket y SLA al socio |
 | Trazabilidad | 1 | Cada ticket, incluidos los rechazados, queda en la hoja `Tickets` con estado, ruta, agente, motivo, confianza IA y execution_id |
-| Manejo de errores | 0,5 | Validación sin excepciones (los datos mal formados devuelven 400 y se registran), reintentos en APIs, `onError` en notificaciones, fallback de la IA, anti-bucle de email y Error Workflow por Telegram |
+| Manejo de errores | 0,5 | Validación sin excepciones (los datos mal formados se registran como «Rechazado»), reintentos en APIs, `onError` en notificaciones, fallback de la IA, anti-bucle de email y Error Workflow por Telegram |
 | *(Mejora 6)* CRM real | — | Cada ticket se crea también como ficha en una base de datos de Notion |
 
 ## Arquitectura
@@ -43,7 +45,6 @@ flowchart TB
   F[Formulario público] --> C
   G[Gmail · +forja] --> C
   C[CONFIG] --> N[Normalizar y validar]
-  N -->|Chat/Web| R200[Respuesta 200 / 400]
   N -->|no válido| LOG
   N -->|válido| KB[Leer FAQ · Sheets] --> IA[IA clasifica + esquema JSON] --> D{Decidir ruta y escalado}
   D -->|FAQ| RED[IA redacta] --> VAL[Validar + HTML] --> MAIL[Gmail: responder hilo o enviar] --> LOG
@@ -62,7 +63,7 @@ flowchart TB
 | 1 · FAQ | Chat/Web | «¿A qué hora abrís los domingos?» → FAQ F03 (confianza 0,95) → email personalizado → `Resuelto · FAQ` |
 | 2 · Complejo | Formulario | Error al reservar y reservas duplicadas en la app → `reservas_app`, prioridad media → **Irene Soto** (2/6) y no Marcos (5/5) → Telegram al agente |
 | 3 · Crítico | Chat/Web o email | Lesión por una máquina rota y amenaza de abogado → crítica, riesgos legal y salud → **escalado** → Telegram + email a la supervisora, con Javier (senior) de apoyo |
-| Extra | Webhook | Email no válido y mensaje «hola» → HTTP 400 y ticket `Rechazado` |
+| Extra | Webhook | Email no válido y mensaje «hola» → ticket `Rechazado`, sin romper el flujo |
 
 Payloads en [`tests/casos_prueba.json`](tests/casos_prueba.json). Detalle de cada ejecución en [`docs/pruebas.md`](docs/pruebas.md).
 
@@ -85,4 +86,4 @@ Payloads en [`tests/casos_prueba.json`](tests/casos_prueba.json). Detalle de cad
 - [x] Pruebas de los 3 casos + datos mal formados
 - [x] Credencial de Gmail reconectada y envíos de email verificados (ejecuciones 4109–4111)
 - [x] Workflow principal publicado
-- [ ] Grabar el vídeo → guion en [`docs/guion_video.md`](docs/guion_video.md)
+- [x] Grabar el vídeo → guion en [`docs/guion_video.md`](docs/guion_video.md)
