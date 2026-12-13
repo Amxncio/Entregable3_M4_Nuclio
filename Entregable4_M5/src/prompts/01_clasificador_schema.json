@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "properties": {
+    "categoria": { "type": "string", "enum": ["cuotas_pagos", "reservas_app", "membresia_bajas", "instalaciones", "entrenamiento_salud", "otros"] },
+    "prioridad": { "type": "string", "enum": ["baja", "media", "alta", "critica"] },
+    "complejidad": { "type": "integer", "minimum": 1, "maximum": 10 },
+    "sentimiento": { "type": "string", "enum": ["positivo", "neutro", "negativo", "muy_negativo"] },
+    "es_faq": { "type": "boolean" },
+    "faq_id": { "type": "string", "description": "Identificador de la FAQ (F01...) o cadena vacía" },
+    "riesgos": { "type": "array", "items": { "type": "string", "enum": ["legal", "salud_lesion", "seguridad", "acoso", "datos_personales", "cobro_indebido", "reputacion", "baja_cliente"] } },
+    "requiere_humano": { "type": "boolean" },
+    "resumen": { "type": "string" },
+    "motivo": { "type": "string" },
+    "confianza": { "type": "number", "minimum": 0, "maximum": 1 },
+    "idioma": { "type": "string" }
+  },
+  "required": ["categoria", "prioridad", "complejidad", "sentimiento", "es_faq", "faq_id", "riesgos", "requiere_humano", "resumen", "motivo", "confianza", "idioma"]
+}

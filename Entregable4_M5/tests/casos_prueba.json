@@ -1,0 +1,56 @@
+{
+  "webhook_url_test": "https://n8n.amanciocasares.tech/webhook-test/forja-soporte",
+  "webhook_url_produccion": "https://n8n.amanciocasares.tech/webhook/forja-soporte",
+  "formulario_url": "https://n8n.amanciocasares.tech/form/forja-soporte-form",
+  "email_entrada": "amanciocasares2+forja@gmail.com",
+  "casos": [
+    {
+      "id": "CASO 1 · FAQ → email automático",
+      "canal": "webhook (Chat/Web)",
+      "esperado": "categoría instalaciones · FAQ F03 · respuesta automática por email · estado «Resuelto · FAQ»",
+      "body": {
+        "nombre": "Laura Martín",
+        "email": "TU_EMAIL+socia@gmail.com",
+        "plan": "Plus",
+        "asunto": "Horario de domingo",
+        "mensaje": "Hola, ¿a qué hora abrís los domingos? Quiero ir a entrenar por la mañana."
+      }
+    },
+    {
+      "id": "CASO 2 · Complejo → asignado a agente",
+      "canal": "formulario",
+      "esperado": "categoría reservas_app · prioridad media/alta · asignado al agente de reservas con menos carga (Irene si Marcos está más cargado) · Telegram al agente + acuse al socio",
+      "body": {
+        "nombre": "Daniel Ferrer",
+        "email": "TU_EMAIL+socio@gmail.com",
+        "socio_id": "FJ-104233",
+        "plan": "Plus",
+        "asunto": "Error al reservar clases en la app",
+        "mensaje": "Desde la actualización de ayer la app me da un error al reservar clases de body pump: me sale «reserva no disponible» aunque hay plazas libres, y en mi historial aparecen dos reservas duplicadas de la semana pasada. He probado a reinstalarla y sigue igual. ¿Podéis revisarlo?"
+      }
+    },
+    {
+      "id": "CASO 3 · Crítico → escalado al supervisor",
+      "canal": "email (a amanciocasares2+forja@gmail.com) o webhook",
+      "esperado": "prioridad crítica · riesgo salud_lesion / legal · escalado · Telegram + email al supervisor · acuse prioritario al socio (SLA 1 hora)",
+      "body": {
+        "nombre": "Marta Ríos",
+        "email": "TU_EMAIL+premium@gmail.com",
+        "plan": "Premium",
+        "asunto": "Me he lesionado por una máquina rota",
+        "mensaje": "Ayer en el centro de Chamberí se soltó el cable de la polea alta mientras entrenaba y me golpeó en el hombro. Tuve que ir a urgencias. Nadie del personal me atendió y la máquina sigue sin señalizar. Quiero una explicación hoy mismo o lo pondré en manos de mi abogado."
+      }
+    },
+    {
+      "id": "CASO 4 · Datos mal formados",
+      "canal": "webhook",
+      "esperado": "respuesta HTTP 400 con los errores · ticket registrado como «Rechazado» · sin IA ni emails",
+      "body": {
+        "nombre": "",
+        "email": "esto-no-es-un-email",
+        "asunto": "",
+        "mensaje": "hola"
+      }
+    }
+  ]
+}

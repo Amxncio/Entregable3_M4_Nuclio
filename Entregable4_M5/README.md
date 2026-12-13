@@ -1,63 +1,87 @@
-# 🎧 Entregable 4 · M5 · Automatización en Atención al Cliente
+# 🏋️ Entregable 4 · M5 · Automatización en Atención al Cliente
 
 **Máster en Automation & AI** · Nuclio Digital School
 **Alumno:** Amancio Casares · **Docente:** Francisco Javier Méndez
-**Entrega:** vídeo de ≤ 10 min (`Entregable4|M5_AmancioCasares.mp4`) en el Campus Virtual. Enunciado completo en [`docs/enunciado.pdf`](docs/enunciado.pdf).
+**Entrega:** vídeo de ≤ 10 min (`Entregable4|M5_AmancioCasares.mp4`) en el Campus Virtual. Enunciado en [`docs/enunciado.pdf`](docs/enunciado.pdf).
 
-> ⚠️ El enunciado pide **modificar el flujo que el profesor entrega en la clase práctica**. Hay que partir de ese JSON y que se note el cambio.
+**Negocio (ficticio):** FORJA Fitness Club, una cadena de gimnasios con planes Básico, Plus y Premium. El sistema atiende las consultas de los socios.
+
+Partimos del flujo de la clase práctica y lo rehicimos. Los 14 fallos detectados y cómo se resuelve cada uno están en [`docs/analisis_flujo_profesor.md`](docs/analisis_flujo_profesor.md).
+
+## Enlaces
+
+| Recurso | Enlace |
+|---|---|
+| Workflow principal (n8n) | https://n8n.amanciocasares.tech/workflow/62uyZNk23T66O47Q |
+| Error Workflow (n8n) | https://n8n.amanciocasares.tech/workflow/tVJ8IuKLiLSzfnQm |
+| Formulario público | https://n8n.amanciocasares.tech/form/forja-soporte-form |
+| Webhook Chat/Web (POST) | https://n8n.amanciocasares.tech/webhook/forja-soporte |
+| Email de entrada | `amanciocasares2+forja@gmail.com` |
+| Google Sheet (FAQ · Agentes · Tickets) | https://docs.google.com/spreadsheets/d/1j4hyrha30l_5xh0Q7gqFli03-8hm2aY-i11IVpUY_vk/edit |
+| CRM en Notion (base de datos Tickets) | https://app.notion.com/p/43566b34240281c48d8eccc8a044e918 |
 
 ## Rúbrica (10 pts)
 
-| Criterio | Tipo | Pts | Cómo lo cubrimos |
-|---|---|---|---|
-| Recepción multicanal (≥ 2 canales) | Obligatorio | 2 | Webhook POST (chat/web) + Formulario n8n público + Gmail Trigger |
-| Clasificación con IA (prioridad, categoría, complejidad) | Obligatorio | 2,5 | LLM con salida JSON estructurada y validada, fallback a reglas |
-| Respuestas FAQ automáticas | Obligatorio | 1,5 | Base de conocimiento en Google Sheets → respuesta personalizada por email |
-| Asignación inteligente (especialidad + carga) | Obligatorio | 1 | Hoja `Agentes`: especialidad, tickets abiertos, capacidad → menor carga relativa |
-| Escalado automático | Opcional | 1 | Prioridad crítica, cliente VIP, sentimiento muy negativo o baja confianza de la IA → supervisor |
-| Notificaciones | Opcional | 1,5 | Telegram a agente y supervisor (con botones) |
-| Trazabilidad | Opcional | 1 | Todos los tickets en la hoja `Tickets` con su estado |
-| Manejo de errores | Opcional | 0,5 | Validación de entrada, reintentos, Error Workflow |
-| *(Mejora)* Integración real CRM/ticketing | Extra | — | Ticket/caso en Twenty CRM (o Notion) además de Sheets |
+| Criterio | Pts | Cómo lo cubrimos |
+|---|---|---|
+| Recepción multicanal | 2 | 3 canales: webhook POST (chat/web), formulario público de n8n y Gmail. Se unifican en un único esquema de ticket |
+| Clasificación con IA | 2,5 | gpt-4.1-mini (temperatura 0) con salida JSON validada por esquema: categoría, prioridad, complejidad, sentimiento, riesgos, FAQ y confianza. Gemini 2.5 Flash como modelo de respaldo y clasificación por reglas si la IA falla |
+| Respuestas FAQ automáticas | 1,5 | Base de conocimiento en Sheets (13 FAQ). La IA elige la FAQ por significado y redacta una respuesta personalizada. Si inventa cifras o deja huecos, se envía la plantilla oficial. Se responde en el mismo hilo si el ticket llegó por email |
+| Asignación inteligente | 1 | Especialidad + carga real: se cuentan los tickets abiertos de cada agente en la hoja y gana la menor carga relativa (abiertos ÷ capacidad). En casos críticos se prefiere un senior. Si todos están al límite, se escala |
+| Escalado automático | 1 | Prioridad crítica, riesgo legal, de salud, seguridad, acoso o datos, cobro indebido con cliente molesto, socio Premium con prioridad alta, complejidad ≥ 9, y una red de seguridad por palabras clave |
+| Notificaciones | 1,5 | Telegram al agente (con la carga del equipo) y al supervisor. Email de informe al supervisor y acuse con número de ticket y SLA al socio |
+| Trazabilidad | 1 | Cada ticket, incluidos los rechazados, queda en la hoja `Tickets` con estado, ruta, agente, motivo, confianza IA y execution_id |
+| Manejo de errores | 0,5 | Validación sin excepciones (los datos mal formados devuelven 400 y se registran), reintentos en APIs, `onError` en notificaciones, fallback de la IA, anti-bucle de email y Error Workflow por Telegram |
+| *(Mejora 6)* CRM real | — | Cada ticket se crea también como ficha en una base de datos de Notion |
 
-## Arquitectura propuesta
+## Arquitectura
 
 ```mermaid
 flowchart TB
-  W[Webhook POST · chat/web] --> N
-  F[Formulario n8n público] --> N
-  G[Gmail Trigger · soporte@] --> N
-  N[Normalizar + validar · ticket_id] -->|inválido| ERR[Respuesta 400 + log]
-  N --> IA[IA clasifica: categoría · prioridad · complejidad · sentimiento · ¿FAQ?]
-  IA --> R{Router}
-  R -->|FAQ y baja complejidad| KB[Buscar en KB · Sheets] --> RESP[IA redacta respuesta personalizada] --> MAIL[Gmail al cliente] --> LOG
-  R -->|complejo| AS[Asignar agente: especialidad + menor carga] --> TGA[Telegram al agente] --> LOG
-  R -->|crítico| SUP[Escalar a supervisor] --> TGS[Telegram supervisor + email] --> LOG
-  LOG[Google Sheets · Tickets] --> CRM[CRM / ticketing]
+  W[Webhook POST · Chat/Web] --> C
+  F[Formulario público] --> C
+  G[Gmail · +forja] --> C
+  C[CONFIG] --> N[Normalizar y validar]
+  N -->|Chat/Web| R200[Respuesta 200 / 400]
+  N -->|no válido| LOG
+  N -->|válido| KB[Leer FAQ · Sheets] --> IA[IA clasifica + esquema JSON] --> D{Decidir ruta y escalado}
+  D -->|FAQ| RED[IA redacta] --> VAL[Validar + HTML] --> MAIL[Gmail: responder hilo o enviar] --> LOG
+  D -->|agente / supervisor| AG[Leer agentes + carga real] --> AS[Asignar: especialidad + menor carga]
+  AS -->|escalar| SUP[Telegram + email supervisor] --> ACK1[Acuse al socio] --> LOG
+  AS -->|agente| TGA[Telegram agente] --> ACK2[Acuse al socio] --> LOG
+  LOG[Preparar registro] --> SH[Google Sheets · Tickets]
+  LOG --> NO[Notion · CRM]
+  SH --> RD[Marcar email como leído]
 ```
 
-## Los 3 casos del vídeo
+## Los 3 casos del vídeo (probados)
 
-1. **FAQ → email automático** · «¿Cómo cambio mi contraseña?» desde el formulario.
-2. **Complejo → asignación a agente** · incidencia técnica de integración desde el webhook.
-3. **Crítico → escalado a supervisor** · «Me habéis cobrado dos veces y voy a denunciar» por email.
+| Caso | Canal | Resultado |
+|---|---|---|
+| 1 · FAQ | Chat/Web | «¿A qué hora abrís los domingos?» → FAQ F03 (confianza 0,95) → email personalizado → `Resuelto · FAQ` |
+| 2 · Complejo | Formulario | Error al reservar y reservas duplicadas en la app → `reservas_app`, prioridad media → **Irene Soto** (2/6) y no Marcos (5/5) → Telegram al agente |
+| 3 · Crítico | Chat/Web o email | Lesión por una máquina rota y amenaza de abogado → crítica, riesgos legal y salud → **escalado** → Telegram + email a la supervisora, con Javier (senior) de apoyo |
+| Extra | Webhook | Email no válido y mensaje «hola» → HTTP 400 y ticket `Rechazado` |
+
+Payloads en [`tests/casos_prueba.json`](tests/casos_prueba.json). Detalle de cada ejecución en [`docs/pruebas.md`](docs/pruebas.md).
 
 ## Estructura
 
 | Carpeta | Contenido |
 |---|---|
-| `docs/` | Enunciado, decisiones, guion del vídeo, resultados de pruebas |
-| `workflows/` | JSON exportados de n8n (principal + Error Workflow) |
-| `src/code-nodes/` | Código de los nodos Code |
-| `src/prompts/` | Prompts de clasificación y de respuesta |
-| `data/` | CSV de las hojas: `FAQ`, `Agentes`, `Tickets` |
-| `tests/` | Payloads de prueba (válidos, críticos y malformados) |
+| `docs/` | Enunciado, análisis del flujo del profesor, decisiones, pruebas y guion del vídeo |
+| `workflows/` | Código SDK de n8n de los 3 workflows (principal, Error Workflow y setup de la hoja), creados mediante el MCP de n8n |
+| `src/code-nodes/` | Código de los 6 nodos Code |
+| `src/prompts/` | Prompts del clasificador y del redactor, y esquema JSON |
+| `data/` | Datos iniciales de las hojas FAQ, Agentes y Tickets históricos |
+| `tests/` | Casos de prueba |
 
 ## Estado
 
-- [x] Carpeta y plan
-- [x] Flujo del profesor analizado → [`docs/analisis_flujo_profesor.md`](docs/analisis_flujo_profesor.md)
-- [ ] Google Sheet (FAQ, Agentes, Tickets)
-- [ ] Workflow en n8n
-- [ ] Pruebas de los 3 casos + datos malformados
-- [ ] Guion y grabación del vídeo
+- [x] Flujo del profesor analizado
+- [x] Google Sheet (FAQ, Agentes, Tickets) y CRM en Notion
+- [x] Workflow principal y Error Workflow en n8n
+- [x] Pruebas de los 3 casos + datos mal formados
+- [ ] Reconectar la credencial de Gmail en n8n (OAuth caducado) y repetir los envíos de email
+- [ ] Publicar el workflow principal
+- [ ] Grabar el vídeo → guion en [`docs/guion_video.md`](docs/guion_video.md)

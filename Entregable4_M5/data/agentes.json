@@ -1,0 +1,8 @@
+[
+ {"agente_id":"AG01","nombre":"Lucía Navarro","especialidades":"cuotas_pagos, membresia_bajas","nivel":"senior","capacidad_max":6,"activo":"si","telegram_chat_id":"677368085","email":"lucia.navarro@forja.club"},
+ {"agente_id":"AG02","nombre":"Marcos Vidal","especialidades":"reservas_app","nivel":"senior","capacidad_max":5,"activo":"si","telegram_chat_id":"677368085","email":"marcos.vidal@forja.club"},
+ {"agente_id":"AG03","nombre":"Irene Soto","especialidades":"reservas_app, instalaciones","nivel":"junior","capacidad_max":6,"activo":"si","telegram_chat_id":"677368085","email":"irene.soto@forja.club"},
+ {"agente_id":"AG04","nombre":"Javier Ortega","especialidades":"entrenamiento_salud, instalaciones","nivel":"senior","capacidad_max":4,"activo":"si","telegram_chat_id":"677368085","email":"javier.ortega@forja.club"},
+ {"agente_id":"AG05","nombre":"Nerea Campos","especialidades":"membresia_bajas, cuotas_pagos, otros","nivel":"junior","capacidad_max":6,"activo":"si","telegram_chat_id":"677368085","email":"nerea.campos@forja.club"},
+ {"agente_id":"AG06","nombre":"Pablo Gil","especialidades":"reservas_app, otros","nivel":"junior","capacidad_max":5,"activo":"no","telegram_chat_id":"677368085","email":"pablo.gil@forja.club"}
+]
