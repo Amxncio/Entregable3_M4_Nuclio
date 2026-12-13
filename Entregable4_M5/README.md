@@ -56,7 +56,7 @@ flowchart TB
 ## Estado
 
 - [x] Carpeta y plan
-- [ ] Flujo del profesor importado y analizado
+- [x] Flujo del profesor analizado → [`docs/analisis_flujo_profesor.md`](docs/analisis_flujo_profesor.md)
 - [ ] Google Sheet (FAQ, Agentes, Tickets)
 - [ ] Workflow en n8n
 - [ ] Pruebas de los 3 casos + datos malformados
