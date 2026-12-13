@@ -7,7 +7,7 @@
 ## Entrada
 - **3 canales → 1 esquema.** Cada canal tiene su nodo «Canal · …», que traduce sus campos a `canal, nombre, email, asunto, mensaje, socio_id, plan, gmail_message_id`. A partir de ahí el flujo es único.
 - **CONFIG** centraliza supervisor, umbrales de la FAQ, chat de Telegram y firma, para cambiar el comportamiento sin tocar la lógica.
-- **Validar sin romper.** «Normalizar y validar» nunca lanza excepciones (el flujo base sí lo hacía): un ticket incorrecto se marca `valido=false`, recibe un 400 si vino por webhook y se registra como `Rechazado`.
+- **Validar sin romper.** «Normalizar y validar» nunca lanza excepciones (el flujo base sí lo hacía): un ticket incorrecto se marca `valido=false` y se registra como `Rechazado`. (La primera versión respondía 400 al webhook, pero n8n no permite el nodo «Respond to Webhook» en un workflow con Form Trigger, así que el webhook responde al recibir.)
 - **Gmail:** solo los no leídos enviados a `+forja`. El email se marca como leído *después* de registrarlo, para no perder tickets si algo falla a mitad. Un anti-bucle ignora los correos que genera el propio sistema.
 
 ## Clasificación
