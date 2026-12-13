@@ -14,6 +14,7 @@ Partimos del flujo de la clase práctica y lo rehicimos. Los 14 fallos detectado
 |---|---|
 | Workflow principal (n8n) | https://n8n.amanciocasares.tech/workflow/62uyZNk23T66O47Q |
 | Error Workflow (n8n) | https://n8n.amanciocasares.tech/workflow/tVJ8IuKLiLSzfnQm |
+| Web del gimnasio | `web/index.html` (publicada como artifact en Claude) |
 | Formulario público | https://n8n.amanciocasares.tech/form/forja-soporte-form |
 | Webhook Chat/Web (POST) | https://n8n.amanciocasares.tech/webhook/forja-soporte |
 | Email de entrada | `amanciocasares2+forja@gmail.com` |
