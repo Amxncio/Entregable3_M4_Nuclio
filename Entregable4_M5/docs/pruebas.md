@@ -9,6 +9,14 @@
 | 4105 | Lesión por máquina + abogado | Chat/Web | entrenamiento_salud · **crítica** · 9/10 · legal, salud_lesion · conf. 1 | Escalado, apoyo **Javier Ortega (senior)** | ✅ Telegram a la supervisora, Sheets + Notion |
 | 4106 | Datos mal formados | Chat/Web | — (no llega a la IA) | HTTP 400 + `Rechazado` | ✅ Errores: email no válido, mensaje < 10 caracteres |
 
-Pendiente: repetir 4102, 4105 y 4107 cuando se reconecte la credencial de Gmail, para verificar el email FAQ, el acuse al socio y el informe al supervisor. También el canal email entrante (enviar un correo a `amanciocasares2+forja@gmail.com` con el workflow publicado).
+## Repetición con Gmail reconectado
+
+| Ejec. | Caso | Emails |
+|---|---|---|
+| 4109 | FAQ horario | ✅ Respuesta FAQ enviada al socio |
+| 4110 | App (complejo) | ✅ Acuse al socio · asignado a Irene Soto |
+| 4111 | Lesión (crítico) | ✅ Informe a la supervisora + acuse prioritario al socio |
+
+Workflow publicado después de esta prueba. Falta probar el canal email entrante en vivo (enviar un correo a `amanciocasares2+forja@gmail.com`).
 
 > Los tickets de prueba suman carga a los agentes en la hoja. Antes de grabar el vídeo, borra las filas de prueba de la hoja `Tickets` (deja las 12 históricas, con `execution_id = seed`) para que la demo de carga salga como se espera.

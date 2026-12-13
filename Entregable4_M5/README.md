@@ -83,6 +83,6 @@ Payloads en [`tests/casos_prueba.json`](tests/casos_prueba.json). Detalle de cad
 - [x] Google Sheet (FAQ, Agentes, Tickets) y CRM en Notion
 - [x] Workflow principal y Error Workflow en n8n
 - [x] Pruebas de los 3 casos + datos mal formados
-- [ ] Reconectar la credencial de Gmail en n8n (OAuth caducado) y repetir los envíos de email
-- [ ] Publicar el workflow principal
+- [x] Credencial de Gmail reconectada y envíos de email verificados (ejecuciones 4109–4111)
+- [x] Workflow principal publicado
 - [ ] Grabar el vídeo → guion en [`docs/guion_video.md`](docs/guion_video.md)
